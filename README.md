@@ -145,8 +145,5 @@ Questions are derived from real research in top clinical journals:
 
 ## Team
 
-**Yudha E. Saputra**  
-PhD Candidate, International Biotech and Healthcare Management  
-Taipei Medical University  
-Research: Predicting colorectal cancer outcomes using real-world EHR data  
+**Yudha**  
 GitHub: [@YudhaESap](https://github.com/YudhaESap)
