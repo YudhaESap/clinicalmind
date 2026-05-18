@@ -147,3 +147,5 @@ Questions are derived from real research in top clinical journals:
 
 **Yudha**  
 GitHub: [@YudhaESap](https://github.com/YudhaESap)
+
+© 2026 YudhaESap. All rights reserved. Unauthorized use, reproduction, or distribution is prohibited.
