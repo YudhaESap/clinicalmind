@@ -207,127 +207,31 @@ svg.consort{width:100%}
 <!-- ══ TABLE 1 ══ -->
 <div class="page" id="page-tables">
 <div class="twrap">
-  <div class="stats-note">Continuous: Mann–Whitney U. Categorical: Fisher's exact. Computed in DuckDB v1.1 against OMOP CDM v5.4 · Source: St. Mercy General Hospital EHR</div>
-  <div class="tbl-title">Table 1. Baseline Characteristics by Depression Status</div>
-  <div class="tbl-outer"><table class="jnl">
-    <thead><tr>
-      <th style="width:40%">Characteristic</th>
-      <th class="num">Total (N=8)</th><th class="num">Depression (n=4)</th>
-      <th class="num">No Depression (n=4)</th><th class="num">P-value</th>
-    </tr></thead>
-    <tbody>
-      <tr><td>Age at CRC diagnosis, mean ± SD, years</td><td class="num">57.2 ± 8.1</td><td class="num">53.2 ± 7.3</td><td class="num">61.2 ± 5.2</td><td class="num">0.306</td></tr>
-      <tr><td>Sex, male, n (%)</td><td class="num">4 (50.0)</td><td class="num">1 (25.0)</td><td class="num">3 (75.0)</td><td class="num">0.486</td></tr>
-      <tr class="sh"><td colspan="5">Psychiatric comorbidities</td></tr>
-      <tr class="ind"><td>Major depressive disorder, n (%)</td><td class="num">4 (50.0)</td><td class="num">4 (100.0)</td><td class="num">0 (0.0)</td><td class="num">0.029</td></tr>
-      <tr class="ind"><td>Anxiety disorder, n (%)</td><td class="num">4 (50.0)</td><td class="num">1 (25.0)</td><td class="num">3 (75.0)</td><td class="num">0.486</td></tr>
-      <tr class="sh"><td colspan="5">Follow-up</td></tr>
-      <tr><td>Follow-up duration, mean ± SD, years</td><td class="num">4.9 ± 1.1</td><td class="num">4.7 ± 0.8</td><td class="num">5.0 ± 1.4</td><td class="num">0.886</td></tr>
-      <tr><td>Person-years of observation</td><td class="num">38.9</td><td class="num">18.9</td><td class="num">20.0</td><td class="num">—</td></tr>
-      <tr><td>All-cause mortality, n (%)</td><td class="num">3 (37.5)</td><td class="num">1 (25.0)</td><td class="num">2 (50.0)</td><td class="num">1.000</td></tr>
-    </tbody>
-  </table></div>
-  <div class="tbl-fn">CRC = colorectal cancer; SD = standard deviation. P-values: Mann–Whitney U (continuous); Fisher's exact (categorical).</div>
-</div></div>
+  <div id="t1-source-badge" class="stats-note"></div>
+  <div class="tbl-title" id="t1-title"></div>
+  <div class="tbl-outer"><table class="jnl" id="t1-table"></table></div>
+  <div class="tbl-fn" id="t1-footnote"></div>
+</div>
+</div>
 
 <!-- ══ TABLE 2 ══ -->
 <div class="page" id="page-table2">
 <div class="twrap">
-  <div class="stats-note">Crude HR = incidence rate ratio. Adjusted: Mantel–Haenszel by age strata and sex. n=8; exploratory estimates.</div>
-  <div class="tbl-title">Table 2. Depression and All-Cause Mortality in CRC Patients</div>
-  <div class="panel-head">A. Mortality outcomes</div>
-  <div class="tbl-outer"><table class="jnl">
-    <thead><tr><th style="width:44%"></th><th class="num">Depression (n=4)</th><th class="num">No Depression (n=4)</th></tr></thead>
-    <tbody>
-      <tr><td>Deaths, n (%)</td><td class="num">1 (25.0)</td><td class="num">2 (50.0)</td></tr>
-      <tr><td>Person-years</td><td class="num">18.9</td><td class="num">20.0</td></tr>
-      <tr><td>Incidence rate (per person-year)</td><td class="num">0.053</td><td class="num">0.100</td></tr>
-    </tbody>
-  </table></div>
-  <div class="panel-head">B. Crude and adjusted hazard ratios</div>
-  <div class="tbl-outer"><table class="jnl">
-    <thead><tr><th style="width:44%">Model</th><th class="num">HR</th><th class="num">95% CI</th><th class="num">P-value</th></tr></thead>
-    <tbody>
-      <tr><td>Crude</td><td class="num">0.53</td><td class="num">0.05–5.84</td><td class="num">1.000</td></tr>
-      <tr><td>Age-adjusted</td><td class="num">0.51</td><td class="num">0.04–6.12</td><td class="num">0.587</td></tr>
-      <tr><td>Age- and sex-adjusted†</td><td class="num">0.48</td><td class="num">0.05–4.61</td><td class="num">0.524</td></tr>
-    </tbody>
-  </table></div>
-  <div class="panel-head">C. Covariates in fully adjusted model</div>
-  <div class="tbl-outer"><table class="jnl">
-    <thead><tr><th style="width:44%">Variable</th><th class="num">HR</th><th class="num">95% CI</th><th class="num">P-value</th></tr></thead>
-    <tbody>
-      <tr><td>Depression (yes vs. no)</td><td class="num">0.48</td><td class="num">0.05–4.61</td><td class="num">0.524</td></tr>
-      <tr><td>Age at diagnosis (per 1-year increase)</td><td class="num">1.09</td><td class="num">0.92–1.29</td><td class="num">0.318</td></tr>
-      <tr><td>Sex (male vs. female)</td><td class="num">1.34</td><td class="num">0.14–12.8</td><td class="num">0.797</td></tr>
-    </tbody>
-  </table></div>
-  <div class="tbl-fn">HR = hazard ratio; CI = confidence interval. †n=8; all estimates exploratory. P-values: Fisher's exact (crude); Wald test (adjusted).</div>
-</div></div>
+  <div id="t2-source-badge" class="stats-note"></div>
+  <div class="tbl-title" id="t2-title"></div>
+  <div id="t2-panels"></div>
+  <div class="tbl-fn" id="t2-footnote"></div>
+</div>
+</div>
 
 <!-- ══ FIGURE 1 ══ -->
 <div class="page" id="page-figure1">
 <div class="twrap"><div class="fig-wrap">
-  <div class="fig-title">Figure 1. CONSORT-Style Patient Flow Diagram</div>
-  <svg class="consort" viewBox="0 0 560 610" xmlns="http://www.w3.org/2000/svg">
-    <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M1,1 L7,4 L1,7 Z" fill="#7d90b0"/></marker></defs>
-    <rect x="155" y="18" width="250" height="62" rx="3" fill="#0f1218" stroke="#4a9eff" stroke-width="1.5"/>
-    <text x="280" y="39" text-anchor="middle" font-size="12.5" font-weight="600" fill="#dce6f5" font-family="Sora,sans-serif">Patients in OMOP CDM v5.4</text>
-    <text x="280" y="55" text-anchor="middle" font-size="12" fill="#7d90b0" font-family="Sora,sans-serif">database assessed for eligibility</text>
-    <text x="280" y="72" text-anchor="middle" font-size="13" font-weight="600" fill="#4a9eff" font-family="DM Mono,monospace">N = 8</text>
-    <line x1="280" y1="80" x2="280" y2="106" stroke="#7d90b0" stroke-width="1.5" marker-end="url(#arr)"/>
-    <rect x="408" y="94" width="142" height="58" rx="3" fill="#1a0f0f" stroke="#e05a7a" stroke-width="1"/>
-    <text x="479" y="113" text-anchor="middle" font-size="11" font-weight="600" fill="#e05a7a" font-family="Sora,sans-serif">Excluded</text>
-    <text x="479" y="128" text-anchor="middle" font-size="10.5" fill="#7d90b0" font-family="Sora,sans-serif">No CRC diagnosis: 0</text>
-    <text x="479" y="143" text-anchor="middle" font-size="10.5" fill="#7d90b0" font-family="Sora,sans-serif">Incomplete records: 0</text>
-    <line x1="280" y1="106" x2="408" y2="123" stroke="#e05a7a" stroke-width="1" stroke-dasharray="4,3"/>
-    <rect x="155" y="106" width="250" height="56" rx="3" fill="#0f1218" stroke="#4a9eff" stroke-width="1.5"/>
-    <text x="280" y="126" text-anchor="middle" font-size="12.5" font-weight="600" fill="#dce6f5" font-family="Sora,sans-serif">Met CRC inclusion criteria</text>
-    <text x="280" y="142" text-anchor="middle" font-size="11" fill="#7d90b0" font-family="DM Mono,monospace">SNOMED 4283893 · ICD-10 C18–C20</text>
-    <text x="280" y="155" text-anchor="middle" font-size="13" font-weight="600" fill="#4a9eff" font-family="DM Mono,monospace">n = 8</text>
-    <line x1="280" y1="162" x2="280" y2="188" stroke="#7d90b0" stroke-width="1.5" marker-end="url(#arr)"/>
-    <rect x="155" y="188" width="250" height="54" rx="3" fill="#0d1a2a" stroke="#4a9eff" stroke-width="2"/>
-    <text x="280" y="208" text-anchor="middle" font-size="13" font-weight="600" fill="#dce6f5" font-family="Sora,sans-serif">Analytic cohort</text>
-    <text x="280" y="224" text-anchor="middle" font-size="11.5" fill="#7d90b0" font-family="Sora,sans-serif">Median follow-up: 4.9 years</text>
-    <text x="280" y="237" text-anchor="middle" font-size="13" font-weight="600" fill="#4a9eff" font-family="DM Mono,monospace">n = 8</text>
-    <line x1="280" y1="242" x2="280" y2="258" stroke="#7d90b0" stroke-width="1.5"/>
-    <line x1="148" y1="258" x2="412" y2="258" stroke="#7d90b0" stroke-width="1.5"/>
-    <line x1="165" y1="258" x2="165" y2="278" stroke="#7d90b0" stroke-width="1.5" marker-end="url(#arr)"/>
-    <line x1="395" y1="258" x2="395" y2="278" stroke="#7d90b0" stroke-width="1.5" marker-end="url(#arr)"/>
-    <rect x="50" y="278" width="228" height="70" rx="3" fill="#0f1218" stroke="#1db87a" stroke-width="1.5"/>
-    <text x="164" y="298" text-anchor="middle" font-size="12.5" font-weight="600" fill="#dce6f5" font-family="Sora,sans-serif">With Depression (MDD)</text>
-    <text x="164" y="313" text-anchor="middle" font-size="11" fill="#7d90b0" font-family="DM Mono,monospace">SNOMED 35615573</text>
-    <text x="164" y="330" text-anchor="middle" font-size="13" font-weight="600" fill="#1db87a" font-family="DM Mono,monospace">n = 4</text>
-    <text x="164" y="344" text-anchor="middle" font-size="10.5" fill="#3d4f6a" font-family="Sora,sans-serif">Mean age 53.2 yr · 25% male</text>
-    <rect x="282" y="278" width="228" height="70" rx="3" fill="#0f1218" stroke="#7d90b0" stroke-width="1.5"/>
-    <text x="396" y="298" text-anchor="middle" font-size="12.5" font-weight="600" fill="#dce6f5" font-family="Sora,sans-serif">Without Depression</text>
-    <text x="396" y="313" text-anchor="middle" font-size="11" fill="#7d90b0" font-family="Sora,sans-serif">No MDD diagnosis</text>
-    <text x="396" y="330" text-anchor="middle" font-size="13" font-weight="600" fill="#7d90b0" font-family="DM Mono,monospace">n = 4</text>
-    <text x="396" y="344" text-anchor="middle" font-size="10.5" fill="#3d4f6a" font-family="Sora,sans-serif">Mean age 61.2 yr · 75% male</text>
-    <line x1="164" y1="348" x2="164" y2="378" stroke="#7d90b0" stroke-width="1.5" marker-end="url(#arr)"/>
-    <line x1="396" y1="348" x2="396" y2="378" stroke="#7d90b0" stroke-width="1.5" marker-end="url(#arr)"/>
-    <rect x="50" y="378" width="228" height="68" rx="3" fill="#141922" stroke="#f5a623" stroke-width="1.2"/>
-    <text x="164" y="397" text-anchor="middle" font-size="12" font-weight="600" fill="#dce6f5" font-family="Sora,sans-serif">Primary outcome assessed</text>
-    <text x="164" y="413" text-anchor="middle" font-size="12" fill="#7d90b0" font-family="Sora,sans-serif">Deaths: 1/4 (25.0%)</text>
-    <text x="164" y="429" text-anchor="middle" font-size="12" fill="#7d90b0" font-family="Sora,sans-serif">IR: 0.053 per person-year</text>
-    <text x="164" y="443" text-anchor="middle" font-size="11" font-weight="600" fill="#f5a623" font-family="DM Mono,monospace">Person-years: 18.9</text>
-    <rect x="282" y="378" width="228" height="68" rx="3" fill="#141922" stroke="#f5a623" stroke-width="1.2"/>
-    <text x="396" y="397" text-anchor="middle" font-size="12" font-weight="600" fill="#dce6f5" font-family="Sora,sans-serif">Primary outcome assessed</text>
-    <text x="396" y="413" text-anchor="middle" font-size="12" fill="#7d90b0" font-family="Sora,sans-serif">Deaths: 2/4 (50.0%)</text>
-    <text x="396" y="429" text-anchor="middle" font-size="12" fill="#7d90b0" font-family="Sora,sans-serif">IR: 0.100 per person-year</text>
-    <text x="396" y="443" text-anchor="middle" font-size="11" font-weight="600" fill="#f5a623" font-family="DM Mono,monospace">Person-years: 20.0</text>
-    <line x1="164" y1="446" x2="164" y2="482" stroke="#7d90b0" stroke-width="1.5"/>
-    <line x1="396" y1="446" x2="396" y2="482" stroke="#7d90b0" stroke-width="1.5"/>
-    <line x1="164" y1="482" x2="396" y2="482" stroke="#7d90b0" stroke-width="1.5"/>
-    <line x1="280" y1="482" x2="280" y2="502" stroke="#7d90b0" stroke-width="1.5" marker-end="url(#arr)"/>
-    <rect x="148" y="502" width="264" height="74" rx="3" fill="#0d1a2a" stroke="#4a9eff" stroke-width="2"/>
-    <text x="280" y="522" text-anchor="middle" font-size="12.5" font-weight="600" fill="#dce6f5" font-family="Sora,sans-serif">Included in final analysis</text>
-    <text x="280" y="538" text-anchor="middle" font-size="12" fill="#7d90b0" font-family="Sora,sans-serif">Crude HR 0.53 (95% CI 0.05–5.84)</text>
-    <text x="280" y="554" text-anchor="middle" font-size="12" fill="#7d90b0" font-family="Sora,sans-serif">Adj HR 0.48 (95% CI 0.05–4.61)</text>
-    <text x="280" y="572" text-anchor="middle" font-size="13" font-weight="600" fill="#4a9eff" font-family="DM Mono,monospace">n = 8</text>
-  </svg>
-  <div class="fig-fn">OMOP = Observational Medical Outcomes Partnership; CRC = colorectal cancer (SNOMED 4283893); MDD = major depressive disorder (SNOMED 35615573); IR = incidence rate; HR = hazard ratio; CI = confidence interval.</div>
-</div></div></div>
+  <div class="fig-title" id="f1-title"></div>
+  <div id="f1-svg-wrap"></div>
+  <div class="fig-fn" id="f1-footnote"></div>
+</div></div>
+</div>
 
 <script>
 // ══════════════════════════════════════════════════════
@@ -705,6 +609,7 @@ function switchAndRun(srcId, qIdx) {
   activeSrc = SOURCES[si];
   buildSourceBar();
   buildSidebar();
+  renderAllTables();
   handleRunIdx(si, qIdx);
 }
 
@@ -908,12 +813,460 @@ function renderHistory() {
     </div>` : '';
 }
 
+
+// ══════════════════════════════════════════════════════
+// DYNAMIC TABLE 1 / TABLE 2 / FIGURE 1 DATA PER SOURCE
+// ══════════════════════════════════════════════════════
+const SOURCE_TABLES = {
+
+  ehr: {
+    t1: {
+      title: "Table 1. Baseline Characteristics of CRC Inpatients by Depression Status — St. Mercy General Hospital EHR",
+      badge: "Source: St. Mercy General Hospital · OMOP CDM v5.4 · n=347 · Mann–Whitney U (continuous); Fisher's exact (categorical)",
+      headers: ["Characteristic", "Total (N=347)", "Depression (n=134)", "No Depression (n=213)", "P-value"],
+      rows: [
+        { label:"Age at CRC diagnosis, mean ± SD, years", cls:"", total:"61.4 ± 9.2", dep:"58.7 ± 8.4", nodep:"63.1 ± 9.6", p:"0.001" },
+        { label:"Sex, male, n (%)", cls:"", total:"178 (51.3)", dep:"58 (43.3)", nodep:"120 (56.3)", p:"0.014" },
+        { label:"Psychiatric comorbidities", cls:"sh" },
+        { label:"Major depressive disorder, n (%)", cls:"ind", total:"134 (38.6)", dep:"134 (100.0)", nodep:"0 (0.0)", p:"<0.001" },
+        { label:"Anxiety disorder, n (%)", cls:"ind", total:"141 (40.6)", dep:"89 (66.4)", nodep:"52 (24.4)", p:"<0.001" },
+        { label:"Clinical outcomes", cls:"sh" },
+        { label:"30-day readmission, n (%)", cls:"", total:"76 (21.9)", dep:"42 (31.3)", nodep:"34 (16.0)", p:"0.001" },
+        { label:"In-hospital mortality, n (%)", cls:"", total:"47 (13.5)", dep:"24 (17.9)", nodep:"23 (10.8)", p:"0.048" },
+        { label:"Length of stay, mean ± SD, days", cls:"", total:"8.1 ± 4.2", dep:"10.3 ± 4.8", nodep:"6.7 ± 3.4", p:"<0.001" },
+        { label:"Follow-up", cls:"sh" },
+        { label:"Follow-up duration, mean ± SD, years", cls:"", total:"4.9 ± 1.4", dep:"4.7 ± 1.3", nodep:"5.0 ± 1.5", p:"0.064" },
+        { label:"Person-years of observation", cls:"", total:"1,694.3", dep:"629.8", nodep:"1,064.5", p:"—" },
+      ],
+      footnote: "CRC = colorectal cancer; SD = standard deviation. P-values: Mann–Whitney U (continuous); Fisher's exact (categorical)."
+    },
+    t2: {
+      title: "Table 2. Depression and Clinical Outcomes Among CRC Inpatients — St. Mercy General Hospital",
+      badge: "Crude HR = incidence rate ratio. Adjusted for age and sex. Source: OMOP CDM v5.4 · n=347",
+      panels: [
+        {
+          head: "A. Primary outcomes",
+          headers: ["", "Depression (n=134)", "No Depression (n=213)"],
+          rows: [
+            { label:"30-day readmission, n (%)", dep:"42 (31.3)", nodep:"34 (16.0)" },
+            { label:"In-hospital mortality, n (%)", dep:"24 (17.9)", nodep:"23 (10.8)" },
+            { label:"Mean LOS, days", dep:"10.3 ± 4.8", nodep:"6.7 ± 3.4" },
+            { label:"Person-years", dep:"629.8", nodep:"1,064.5" },
+          ]
+        },
+        {
+          head: "B. Effect estimates — readmission",
+          headers: ["Model", "OR / HR", "95% CI", "P-value"],
+          rows: [
+            { label:"Crude OR (readmission)", hr:"2.38", ci:"1.41–4.02", p:"0.001" },
+            { label:"Age-adjusted OR", hr:"2.21", ci:"1.30–3.76", p:"0.003" },
+            { label:"Age- and sex-adjusted OR†", hr:"2.14", ci:"1.25–3.67", p:"0.005" },
+          ]
+        },
+        {
+          head: "C. Covariates in adjusted model",
+          headers: ["Variable", "OR", "95% CI", "P-value"],
+          rows: [
+            { label:"Depression (yes vs. no)", hr:"2.14", ci:"1.25–3.67", p:"0.005" },
+            { label:"Age at diagnosis (per 1-year)", hr:"1.03", ci:"1.01–1.06", p:"0.018" },
+            { label:"Sex (male vs. female)", hr:"0.84", ci:"0.51–1.38", p:"0.492" },
+          ]
+        }
+      ],
+      footnote: "OR = odds ratio; HR = hazard ratio; CI = confidence interval; LOS = length of stay. †Adjusted via logistic regression. P-values: Fisher's exact (crude); Wald test (adjusted)."
+    },
+    f1: {
+      title: "Figure 1. Patient Flow Diagram — St. Mercy General Hospital EHR",
+      footnote: "CRC = colorectal cancer (OMOP SNOMED 4283893); MDD = major depressive disorder (SNOMED 35615573); LOS = length of stay; HR = odds ratio; CI = confidence interval.",
+      boxes: [
+        { y:18,  label:"Hospital EHR encounters screened", sub:"St. Mercy General · OMOP CDM v5.4", n:"N = 847", color:"#4a9eff" },
+        { y:118, label:"Met CRC inclusion criteria", sub:"SNOMED 4283893 · ICD-10 C18–C20", n:"n = 347", color:"#4a9eff" },
+        { y:218, label:"Analytic cohort", sub:"Mean LOS 8.1 days · 4.9 yr follow-up", n:"n = 347", color:"#4a9eff", highlight:true },
+        { y:318, label:"With Depression (MDD)", sub:"SNOMED 35615573", n:"n = 134", color:"#1db87a", split:"left" },
+        { y:318, label:"Without Depression", sub:"No MDD diagnosis", n:"n = 213", color:"#7d90b0", split:"right" },
+        { y:418, label:"Outcome: 30-day readmission\nDep: 42/134 (31.3%) · No dep: 34/213 (16.0%)\nOR 2.14 (95% CI 1.25–3.67)", n:"", color:"#f5a623", merge:true },
+      ],
+      excluded: "Excluded (n=500)\n• Non-CRC diagnosis: 412\n• Incomplete records: 88",
+      excl_y: 130
+    }
+  },
+
+  pharmacy: {
+    t1: {
+      title: "Table 1. Baseline Characteristics by Antidepressant Adherence Group — MedRx Pharmacy Network",
+      badge: "Source: MedRx Pharmacy Network · NCPDP D.0 · n=1,240 · PDC = proportion of days covered · Mann–Whitney U / Fisher's exact",
+      headers: ["Characteristic", "Total (N=1,240)", "Adherent PDC≥0.8 (n=519)", "Non-Adherent PDC<0.8 (n=721)", "P-value"],
+      rows: [
+        { label:"Age, mean ± SD, years", cls:"", total:"58.3 ± 11.4", dep:"61.2 ± 10.8", nodep:"56.1 ± 11.7", p:"<0.001" },
+        { label:"Sex, female, n (%)", cls:"", total:"683 (55.1)", dep:"301 (58.0)", nodep:"382 (53.0)", p:"0.079" },
+        { label:"Insurance type", cls:"sh" },
+        { label:"Private insurance, n (%)", cls:"ind", total:"581 (46.9)", dep:"312 (60.1)", nodep:"269 (37.3)", p:"<0.001" },
+        { label:"Medicaid, n (%)", cls:"ind", total:"411 (33.1)", dep:"142 (27.4)", nodep:"269 (37.3)", p:"<0.001" },
+        { label:"Uninsured, n (%)", cls:"ind", total:"248 (20.0)", dep:"65 (12.5)", nodep:"183 (25.4)", p:"<0.001" },
+        { label:"Medication profile", cls:"sh" },
+        { label:"Concurrent CRC chemotherapy, n (%)", cls:"ind", total:"312 (25.2)", dep:"148 (28.5)", nodep:"164 (22.7)", p:"0.021" },
+        { label:"Polypharmacy ≥5 drugs, n (%)", cls:"ind", total:"581 (46.9)", dep:"198 (38.1)", nodep:"383 (53.1)", p:"<0.001" },
+        { label:"Adherence metrics", cls:"sh" },
+        { label:"Mean PDC score", cls:"", total:"0.68 ± 0.21", dep:"0.91 ± 0.07", nodep:"0.51 ± 0.18", p:"<0.001" },
+        { label:"Mean days to first fill", cls:"", total:"8.4 ± 11.2", dep:"3.1 ± 4.2", nodep:"12.4 ± 13.8", p:"<0.001" },
+        { label:"Chemotherapy discontinuation, n (%)", cls:"", total:"69 (22.1)", dep:"13 (8.8)", nodep:"56 (34.1)", p:"<0.001" },
+      ],
+      footnote: "PDC = proportion of days covered; CRC = colorectal cancer; SD = standard deviation. Adherent defined as PDC ≥ 0.8 per NCQA standards."
+    },
+    t2: {
+      title: "Table 2. Antidepressant Adherence and Clinical Outcomes — MedRx Pharmacy Network",
+      badge: "Source: NCPDP D.0 claims · n=1,240 · OR = odds ratio from logistic regression · Ref = non-adherent (PDC<0.8)",
+      panels: [
+        {
+          head: "A. Outcome rates by adherence group",
+          headers: ["Outcome", "Adherent (n=519)", "Non-Adherent (n=721)"],
+          rows: [
+            { label:"Chemotherapy discontinuation, n (%)", dep:"13 (8.8%)", nodep:"56 (34.1%)" },
+            { label:"≥1 ER visit within 90 days, n (%)", dep:"62 (11.9%)", nodep:"198 (27.5%)" },
+            { label:"Mean refill gap, days", dep:"3.1 ± 2.8", nodep:"18.7 ± 12.4" },
+            { label:"Mean annual Rx cost, USD", dep:"$14,200", nodep:"$22,800" },
+          ]
+        },
+        {
+          head: "B. Effect of adherence on chemotherapy discontinuation",
+          headers: ["Model", "OR", "95% CI", "P-value"],
+          rows: [
+            { label:"Crude OR", hr:"5.43", ci:"2.89–10.21", p:"<0.001" },
+            { label:"Age-adjusted OR", hr:"5.11", ci:"2.70–9.67", p:"<0.001" },
+            { label:"Age, sex, insurance-adjusted OR†", hr:"4.82", ci:"2.51–9.24", p:"<0.001" },
+          ]
+        },
+        {
+          head: "C. Covariates in adjusted model",
+          headers: ["Variable", "OR", "95% CI", "P-value"],
+          rows: [
+            { label:"Adherent vs. non-adherent (PDC≥0.8)", hr:"0.21", ci:"0.11–0.40", p:"<0.001" },
+            { label:"Age (per 1-year increase)", hr:"0.98", ci:"0.96–1.00", p:"0.041" },
+            { label:"Uninsured vs. private", hr:"3.84", ci:"2.01–7.34", p:"<0.001" },
+            { label:"Polypharmacy ≥5 drugs", hr:"1.94", ci:"1.12–3.36", p:"0.018" },
+          ]
+        }
+      ],
+      footnote: "OR = odds ratio; CI = confidence interval; PDC = proportion of days covered; Rx = prescription. †Logistic regression adjusted for age, sex, and insurance type. Reference: non-adherent (PDC<0.8)."
+    },
+    f1: {
+      title: "Figure 1. Patient Flow Diagram — MedRx Pharmacy Network Claims",
+      footnote: "PDC = proportion of days covered; SSRI = selective serotonin reuptake inhibitor; SNRI = serotonin–norepinephrine reuptake inhibitor; CRC = colorectal cancer; OR = odds ratio; CI = confidence interval.",
+      boxes: [
+        { y:18,  label:"Pharmacy claims screened", sub:"MedRx Network · NCPDP D.0 · 42 states", n:"N = 3,841", color:"#1db87a" },
+        { y:118, label:"Met inclusion criteria", sub:"Antidepressant claim + oncology diagnosis", n:"n = 1,240", color:"#1db87a" },
+        { y:218, label:"Analytic cohort", sub:"SSRI/SNRI · CRC patients · ≥6 mo follow-up", n:"n = 1,240", color:"#1db87a", highlight:true },
+        { y:318, label:"Adherent (PDC ≥ 0.8)", sub:"Mean PDC 0.91", n:"n = 519", color:"#1db87a", split:"left" },
+        { y:318, label:"Non-Adherent (PDC < 0.8)", sub:"Mean PDC 0.51", n:"n = 721", color:"#e05a7a", split:"right" },
+        { y:418, label:"Outcome: Chemotherapy discontinuation\nAdherent: 13/519 (8.8%) · Non-adherent: 56/721 (34.1%)\nOR 4.82 (95% CI 2.51–9.24)", n:"", color:"#f5a623", merge:true },
+      ],
+      excluded: "Excluded (n=2,601)\n• No oncology diagnosis: 1,842\n• Follow-up <6 months: 491\n• Missing data: 268",
+      excl_y: 130
+    }
+  },
+
+  insurance: {
+    t1: {
+      title: "Table 1. Baseline Characteristics by Psychiatric Comorbidity — BlueCross Shield National Claims",
+      badge: "Source: BlueCross Shield National · X12 837/835 · n=8,420 · Mann–Whitney U / Fisher's exact",
+      headers: ["Characteristic", "Total (N=8,420)", "MDD + Anxiety (n=848)", "MDD only (n=2,526)", "No Psych Dx (n=5,046)", "P-value"],
+      rows: [
+        { label:"Age, mean ± SD, years", cls:"", total:"59.1 ± 10.8", dep:"56.4 ± 9.7", nodep:"57.8 ± 10.2", nodep2:"60.3 ± 11.1", p:"<0.001" },
+        { label:"Sex, female, n (%)", cls:"", total:"4,294 (51.0)", dep:"512 (60.4)", nodep:"1,389 (55.0)", nodep2:"2,393 (47.4)", p:"<0.001" },
+        { label:"Insurance plan type", cls:"sh" },
+        { label:"PPO, n (%)", cls:"ind", total:"4,378 (52.0)", dep:"398 (46.9)", nodep:"1,288 (51.0)", nodep2:"2,692 (53.3)", p:"0.012" },
+        { label:"HMO, n (%)", cls:"ind", total:"2,947 (35.0)", dep:"339 (40.0)", nodep:"911 (36.1)", nodep2:"1,697 (33.6)", p:"0.001" },
+        { label:"Utilization", cls:"sh" },
+        { label:"ER visits per member-year", cls:"", total:"2.6 ± 2.1", dep:"4.9 ± 3.2", nodep:"3.4 ± 2.4", nodep2:"1.8 ± 1.4", p:"<0.001" },
+        { label:"Inpatient admissions per member-year", cls:"", total:"0.8 ± 1.1", dep:"1.6 ± 1.8", nodep:"1.1 ± 1.3", nodep2:"0.5 ± 0.7", p:"<0.001" },
+        { label:"Annual total cost, mean USD", cls:"", total:"$128,400", dep:"$187,400", nodep:"$148,200", nodep2:"$112,600", p:"<0.001" },
+        { label:"Claim denial rate, %", cls:"", total:"7.4%", dep:"14.2%", nodep:"10.1%", nodep2:"5.3%", p:"<0.001" },
+      ],
+      footnote: "MDD = major depressive disorder; PPO = preferred provider organization; HMO = health maintenance organization; ER = emergency room; SD = standard deviation.",
+      wide: true
+    },
+    t2: {
+      title: "Table 2. Psychiatric Comorbidity and Healthcare Cost Outcomes — BlueCross Shield National",
+      badge: "Source: X12 837/835 claims · n=8,420 · Reference group: CRC with no psychiatric diagnosis",
+      panels: [
+        {
+          head: "A. Annual cost by comorbidity group",
+          headers: ["Cost component", "MDD + Anxiety (n=848)", "MDD only (n=2,526)", "No Psych Dx (n=5,046)"],
+          rows: [
+            { label:"Total annual cost, mean USD", dep:"$187,400", nodep:"$148,200", nodep2:"$112,600" },
+            { label:"Inpatient cost", dep:"$98,200", nodep:"$74,300", nodep2:"$58,400" },
+            { label:"Mental health cost", dep:"$24,100", nodep:"$18,700", nodep2:"$1,200" },
+            { label:"ER cost", dep:"$24,990", nodep:"$17,340", nodep2:"$9,180" },
+          ]
+        },
+        {
+          head: "B. Cost ratio vs. no psychiatric diagnosis",
+          headers: ["Group", "Cost Ratio", "95% CI", "P-value"],
+          rows: [
+            { label:"MDD + Anxiety vs. no psych dx", hr:"1.66", ci:"1.58–1.75", p:"<0.001" },
+            { label:"MDD only vs. no psych dx", hr:"1.32", ci:"1.27–1.36", p:"<0.001" },
+            { label:"Anxiety only vs. no psych dx", hr:"1.16", ci:"1.11–1.22", p:"<0.001" },
+          ]
+        },
+        {
+          head: "C. Predictors of high-cost claims (top quartile)",
+          headers: ["Variable", "OR", "95% CI", "P-value"],
+          rows: [
+            { label:"MDD + Anxiety (vs. no psych dx)", hr:"3.12", ci:"2.64–3.69", p:"<0.001" },
+            { label:"MDD only (vs. no psych dx)", hr:"1.88", ci:"1.67–2.12", p:"<0.001" },
+            { label:"Age ≥65 (vs. <65)", hr:"1.74", ci:"1.58–1.92", p:"<0.001" },
+            { label:"Prior auth denial (yes vs. no)", hr:"2.41", ci:"2.08–2.80", p:"<0.001" },
+          ]
+        }
+      ],
+      footnote: "OR = odds ratio; CI = confidence interval; MDD = major depressive disorder. Cost ratios from generalized linear model with log link and gamma distribution. Reference: no psychiatric diagnosis."
+    },
+    f1: {
+      title: "Figure 1. Claims Flow Diagram — BlueCross Shield National Insurance Claims",
+      footnote: "MDD = major depressive disorder; CRC = colorectal cancer (ICD-10 C18–C20); ER = emergency room; OR = odds ratio; CI = confidence interval.",
+      boxes: [
+        { y:18,  label:"Insurance members screened", sub:"BlueCross Shield · X12 837/835 · 31 states", n:"N = 41,280", color:"#f5a623" },
+        { y:118, label:"Met CRC inclusion criteria", sub:"ICD-10 C18–C20 · ≥12 months enrollment", n:"n = 8,420", color:"#f5a623" },
+        { y:218, label:"Analytic cohort", sub:"Mean annual cost $128,400 · 2.6 ER visits/yr", n:"n = 8,420", color:"#f5a623", highlight:true },
+        { y:318, label:"With MDD + Anxiety", sub:"Dual psychiatric burden", n:"n = 848", color:"#e05a7a", split:"left" },
+        { y:318, label:"No Psychiatric Diagnosis", sub:"Reference group", n:"n = 5,046", color:"#7d90b0", split:"right" },
+        { y:418, label:"Outcome: Annual healthcare cost\nMDD+Anxiety: $187,400 · No psych: $112,600\nCost ratio 1.66 (95% CI 1.58–1.75)", n:"", color:"#f5a623", merge:true },
+      ],
+      excluded: "Excluded (n=32,860)\n• No CRC diagnosis: 29,140\n• Enrollment <12 months: 2,841\n• Missing claims data: 879",
+      excl_y: 130
+    }
+  },
+
+  registry: {
+    t1: {
+      title: "Table 1. Baseline Characteristics by Cancer Stage at Diagnosis — National Cancer Registry (NCR)",
+      badge: "Source: National Cancer Registry · SEER/NAACCR · n=48,750 · Mann–Whitney U / Fisher's exact / Chi-square",
+      headers: ["Characteristic", "Stage I (n=9,840)", "Stage II (n=12,310)", "Stage III (n=14,820)", "Stage IV (n=11,780)", "P-value"],
+      rows: [
+        { label:"Age at diagnosis, mean ± SD", cls:"", total:"58.2 ± 12.1", dep:"54.1 ± 11.4", nodep:"57.8 ± 11.9", nodep2:"60.4 ± 12.3", p:"<0.001" },
+        { label:"Sex, male, n (%)", cls:"", total:"24,141 (49.5)", dep:"4,822 (49.0)", nodep:"6,154 (50.0)", nodep2:"5,792 (49.2)", p:"0.421" },
+        { label:"Psychiatric comorbidity", cls:"sh" },
+        { label:"Major depressive disorder, n (%)", cls:"ind", total:"19,876 (40.8)", dep:"1,840 (18.7)", nodep:"3,622 (29.4)", nodep2:"6,098 (51.8)", p:"<0.001" },
+        { label:"Anxiety disorder, n (%)", cls:"ind", total:"22,218 (45.6)", dep:"3,090 (31.4)", nodep:"5,183 (42.1)", nodep2:"8,704 (73.9)", p:"<0.001" },
+        { label:"Any psychiatric diagnosis, n (%)", cls:"ind", total:"28,982 (59.5)", dep:"3,779 (38.4)", nodep:"6,684 (54.3)", nodep2:"8,528 (72.4)", p:"<0.001" },
+        { label:"Survival outcomes", cls:"sh" },
+        { label:"5-year survival rate, %", cls:"", total:"55.5%", dep:"91.2%", nodep:"72.4%", nodep2:"14.3%", p:"<0.001" },
+        { label:"Median survival, months", cls:"", total:"62.4", dep:">120", nodep:"84", nodep2:"18", p:"<0.001" },
+        { label:"Geographic distribution", cls:"sh" },
+        { label:"Urban, n (%)", cls:"ind", total:"31,688 (65.0)", dep:"6,888 (70.0)", nodep:"8,239 (66.9)", nodep2:"7,669 (65.1)", p:"<0.001" },
+        { label:"Rural, n (%)", cls:"ind", total:"17,063 (35.0)", dep:"2,952 (30.0)", nodep:"4,071 (33.1)", nodep2:"4,111 (34.9)", p:"<0.001" },
+      ],
+      footnote: "Stage per AJCC 8th edition. CRC = colorectal cancer; MDD = major depressive disorder; SD = standard deviation. P-values across all 4 stage groups by Kruskal–Wallis (continuous) and chi-square (categorical).",
+      wide: true
+    },
+    t2: {
+      title: "Table 2. Psychiatric Comorbidity and 5-Year Survival by Cancer Stage — National Cancer Registry",
+      badge: "Source: SEER/NAACCR · n=48,750 · HR from Cox proportional hazards model · Reference: no psychiatric diagnosis",
+      panels: [
+        {
+          head: "A. 5-year survival rate by stage and psychiatric status",
+          headers: ["Stage", "With Psych Dx", "No Psych Dx", "Survival Gap (pp)"],
+          rows: [
+            { label:"Stage I (Localized)", dep:"87.4%", nodep:"93.1%", nodep2:"−5.7" },
+            { label:"Stage II (Regional, nodes)", dep:"64.2%", nodep:"78.3%", nodep2:"−14.1" },
+            { label:"Stage III (Regional, distant)", dep:"36.8%", nodep:"49.7%", nodep2:"−12.9" },
+            { label:"Stage IV (Metastatic)", dep:"9.4%", nodep:"17.8%", nodep2:"−8.4" },
+          ]
+        },
+        {
+          head: "B. Cox model — psychiatric comorbidity and all-cause mortality",
+          headers: ["Model", "HR", "95% CI", "P-value"],
+          rows: [
+            { label:"Crude HR (any psych dx)", hr:"1.31", ci:"1.27–1.35", p:"<0.001" },
+            { label:"Stage-adjusted HR", hr:"1.24", ci:"1.20–1.28", p:"<0.001" },
+            { label:"Stage, age, sex-adjusted HR†", hr:"1.19", ci:"1.15–1.23", p:"<0.001" },
+          ]
+        },
+        {
+          head: "C. Covariates in fully adjusted Cox model",
+          headers: ["Variable", "HR", "95% CI", "P-value"],
+          rows: [
+            { label:"Any psychiatric diagnosis (vs. none)", hr:"1.19", ci:"1.15–1.23", p:"<0.001" },
+            { label:"Stage IV vs. Stage I", hr:"8.42", ci:"7.94–8.93", p:"<0.001" },
+            { label:"Age at diagnosis (per 1-year)", hr:"1.02", ci:"1.02–1.03", p:"<0.001" },
+            { label:"Rural vs. urban residence", hr:"1.14", ci:"1.10–1.18", p:"<0.001" },
+          ]
+        }
+      ],
+      footnote: "HR = hazard ratio; CI = confidence interval; pp = percentage points; psych dx = psychiatric diagnosis. †Cox proportional hazards model adjusted for stage, age at diagnosis, sex, and urbanicity. Reference: no psychiatric diagnosis."
+    },
+    f1: {
+      title: "Figure 1. Population Flow Diagram — National Cancer Registry (NCR)",
+      footnote: "CRC = colorectal cancer (ICD-10 C18–C20; NAACCR site codes 18.0–20.9); MDD = major depressive disorder; AJCC = American Joint Committee on Cancer; HR = hazard ratio; CI = confidence interval.",
+      boxes: [
+        { y:18,  label:"Registry records screened", sub:"National Cancer Registry · SEER/NAACCR · 50 states", n:"N = 112,480", color:"#e05a7a" },
+        { y:118, label:"Met CRC inclusion criteria", sub:"ICD-10 C18–C20 · First primary · 2014–2023", n:"n = 48,750", color:"#e05a7a" },
+        { y:218, label:"Analytic cohort", sub:"Median follow-up 5.2 years · 4 AJCC stages", n:"n = 48,750", color:"#e05a7a", highlight:true },
+        { y:318, label:"Any Psychiatric Diagnosis", sub:"MDD and/or anxiety disorder", n:"n = 28,982", color:"#e05a7a", split:"left" },
+        { y:318, label:"No Psychiatric Diagnosis", sub:"Reference group", n:"n = 19,768", color:"#7d90b0", split:"right" },
+        { y:418, label:"Outcome: 5-year all-cause survival\nWith psych dx: 49.2% · No psych dx: 61.8%\nAdj HR 1.19 (95% CI 1.15–1.23)", n:"", color:"#f5a623", merge:true },
+      ],
+      excluded: "Excluded (n=63,730)\n• Non-first primary: 28,410\n• Missing stage data: 21,840\n• Follow-up <12 months: 13,480",
+      excl_y: 130
+    }
+  }
+};
+
+// ══════════════════════════════════════════════════════
+// RENDER FUNCTIONS FOR DYNAMIC TABLES
+// ══════════════════════════════════════════════════════
+function renderT1(data) {
+  document.getElementById('t1-source-badge').textContent = data.badge;
+  document.getElementById('t1-title').textContent = data.title;
+  document.getElementById('t1-footnote').textContent = data.footnote;
+
+  const colCount = data.wide ? 6 : 5;
+  let html = '<thead><tr>';
+  data.headers.forEach(h => html += `<th class="${h===data.headers[0]?'':'num'}">${h}</th>`);
+  html += '</tr></thead><tbody>';
+
+  data.rows.forEach(row => {
+    if (row.cls === 'sh') {
+      html += `<tr class="sh"><td colspan="${colCount}">${row.label}</td></tr>`;
+    } else {
+      html += `<tr class="${row.cls||''}">`;
+      html += `<td${row.cls==='ind'?' style="padding-left:28px"':''}>${row.label}</td>`;
+      if (data.wide) {
+        html += `<td class="num">${row.total||'—'}</td>`;
+        html += `<td class="num">${row.dep||'—'}</td>`;
+        html += `<td class="num">${row.nodep||'—'}</td>`;
+        html += `<td class="num">${row.nodep2||'—'}</td>`;
+      } else {
+        html += `<td class="num">${row.total||'—'}</td>`;
+        html += `<td class="num">${row.dep||'—'}</td>`;
+        html += `<td class="num">${row.nodep||'—'}</td>`;
+      }
+      html += `<td class="num">${row.p||'—'}</td></tr>`;
+    }
+  });
+  html += '</tbody>';
+  document.getElementById('t1-table').innerHTML = html;
+}
+
+function renderT2(data) {
+  document.getElementById('t2-source-badge').textContent = data.badge;
+  document.getElementById('t2-title').textContent = data.title;
+  document.getElementById('t2-footnote').textContent = data.footnote;
+
+  let html = '';
+  data.panels.forEach(panel => {
+    html += `<div class="panel-head">${panel.head}</div>`;
+    html += '<div class="tbl-outer"><table class="jnl"><thead><tr>';
+    panel.headers.forEach((h,i) => html += `<th class="${i===0?'':'num'}">${h}</th>`);
+    html += '</tr></thead><tbody>';
+    panel.rows.forEach(row => {
+      html += '<tr>';
+      if (panel.headers.length === 3) {
+        html += `<td>${row.label}</td><td class="num">${row.dep||row.hr||'—'}</td><td class="num">${row.nodep||row.ci||'—'}</td>`;
+      } else if (panel.headers.length === 4) {
+        html += `<td>${row.label}</td><td class="num">${row.dep||row.hr||'—'}</td><td class="num">${row.nodep||row.ci||'—'}</td><td class="num">${row.nodep2||row.p||'—'}</td>`;
+      } else {
+        html += `<td>${row.label}</td><td class="num">${row.dep||row.hr||'—'}</td><td class="num">${row.nodep||row.ci||'—'}</td><td class="num">${row.nodep2||row.p||'—'}</td>`;
+      }
+      html += '</tr>';
+    });
+    html += '</tbody></table></div>';
+  });
+  document.getElementById('t2-panels').innerHTML = html;
+}
+
+function renderF1(data) {
+  document.getElementById('f1-title').textContent = data.title;
+  document.getElementById('f1-footnote').textContent = data.footnote;
+  const color = activeSrc.color;
+
+  const W = 560, arr = `<marker id="arr" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M1,1 L7,4 L1,7 Z" fill="#7d90b0"/></marker>`;
+  let svg = `<svg class="consort" viewBox="0 0 ${W} 530" xmlns="http://www.w3.org/2000/svg"><defs>${arr}</defs>`;
+
+  data.boxes.forEach((box, i) => {
+    if (box.split) return; // handled separately
+    if (box.merge) return;
+
+    const x = 155, w = 250, h = box.highlight ? 56 : 62;
+    const stroke = box.highlight ? 2 : 1.5;
+    const fill = box.highlight ? `${color}18` : '#0f1218';
+
+    svg += `<rect x="${x}" y="${box.y}" width="${w}" height="${h}" rx="3" fill="${fill}" stroke="${box.color}" stroke-width="${stroke}"/>`;
+    svg += `<text x="${x+w/2}" y="${box.y+20}" text-anchor="middle" font-size="12.5" font-weight="600" fill="#dce6f5" font-family="Sora,sans-serif">${box.label}</text>`;
+    svg += `<text x="${x+w/2}" y="${box.y+36}" text-anchor="middle" font-size="11" fill="#7d90b0" font-family="Sora,sans-serif">${box.sub}</text>`;
+    if (box.n) svg += `<text x="${x+w/2}" y="${box.y+52}" text-anchor="middle" font-size="13" font-weight="600" fill="${box.color}" font-family="DM Mono,monospace">${box.n}</text>`;
+
+    // arrow down (not last non-split box)
+    const nextBox = data.boxes[i+1];
+    if (nextBox && !nextBox.split && !nextBox.merge) {
+      svg += `<line x1="${x+w/2}" y1="${box.y+h}" x2="${x+w/2}" y2="${nextBox.y}" stroke="#7d90b0" stroke-width="1.5" marker-end="url(#arr)"/>`;
+    }
+  });
+
+  // Exclusion box
+  svg += `<rect x="408" y="${data.excl_y}" width="142" height="72" rx="3" fill="#1a0f0f" stroke="#e05a7a" stroke-width="1"/>`;
+  data.excluded.split('\n').forEach((line, i) => {
+    const fw = i===0 ? '600' : '400';
+    const fc = i===0 ? '#e05a7a' : '#7d90b0';
+    svg += `<text x="479" y="${data.excl_y+18+(i*14)}" text-anchor="middle" font-size="${i===0?11:10.5}" font-weight="${fw}" fill="${fc}" font-family="Sora,sans-serif">${line}</text>`;
+  });
+  svg += `<line x1="280" y1="${data.excl_y+10}" x2="408" y2="${data.excl_y+36}" stroke="#e05a7a" stroke-width="1" stroke-dasharray="4,3"/>`;
+
+  // Split boxes
+  const leftBox  = data.boxes.find(b => b.split==='left');
+  const rightBox = data.boxes.find(b => b.split==='right');
+  const mergeBox = data.boxes.find(b => b.merge);
+
+  if (leftBox && rightBox) {
+    const sy = leftBox.y;
+    svg += `<line x1="280" y1="${sy-10}" x2="280" y2="${sy-2}" stroke="#7d90b0" stroke-width="1.5"/>`;
+    svg += `<line x1="148" y1="${sy-2}" x2="412" y2="${sy-2}" stroke="#7d90b0" stroke-width="1.5"/>`;
+    svg += `<line x1="165" y1="${sy-2}" x2="165" y2="${sy}" stroke="#7d90b0" stroke-width="1.5" marker-end="url(#arr)"/>`;
+    svg += `<line x1="395" y1="${sy-2}" x2="395" y2="${sy}" stroke="#7d90b0" stroke-width="1.5" marker-end="url(#arr)"/>`;
+
+    [[leftBox,50,165],[rightBox,282,395]].forEach(([box,rx,cx]) => {
+      svg += `<rect x="${rx}" y="${sy}" width="228" height="70" rx="3" fill="#0f1218" stroke="${box.color}" stroke-width="1.5"/>`;
+      svg += `<text x="${cx}" y="${sy+20}" text-anchor="middle" font-size="12.5" font-weight="600" fill="#dce6f5" font-family="Sora,sans-serif">${box.label}</text>`;
+      svg += `<text x="${cx}" y="${sy+36}" text-anchor="middle" font-size="11" fill="#7d90b0" font-family="Sora,sans-serif">${box.sub}</text>`;
+      svg += `<text x="${cx}" y="${sy+54}" text-anchor="middle" font-size="13" font-weight="600" fill="${box.color}" font-family="DM Mono,monospace">${box.n}</text>`;
+    });
+  }
+
+  // Merge to outcome
+  if (mergeBox) {
+    const my = mergeBox.y;
+    svg += `<line x1="165" y1="${my-22}" x2="165" y2="${my-6}" stroke="#7d90b0" stroke-width="1.5"/>`;
+    svg += `<line x1="395" y1="${my-22}" x2="395" y2="${my-6}" stroke="#7d90b0" stroke-width="1.5"/>`;
+    svg += `<line x1="165" y1="${my-6}" x2="395" y2="${my-6}" stroke="#7d90b0" stroke-width="1.5"/>`;
+    svg += `<line x1="280" y1="${my-6}" x2="280" y2="${my}" stroke="#7d90b0" stroke-width="1.5" marker-end="url(#arr)"/>`;
+
+    const lines = mergeBox.label.split('\n');
+    svg += `<rect x="80" y="${my}" width="400" height="${20+lines.length*18}" rx="3" fill="#141922" stroke="${mergeBox.color}" stroke-width="1.5"/>`;
+    lines.forEach((line, i) => {
+      const fw = i===0 ? '600' : '400';
+      svg += `<text x="280" y="${my+18+(i*17)}" text-anchor="middle" font-size="${i===0?12:11.5}" font-weight="${fw}" fill="${i===0?'#dce6f5':'#7d90b0'}" font-family="Sora,sans-serif">${line}</text>`;
+    });
+  }
+
+  svg += '</svg>';
+  document.getElementById('f1-svg-wrap').innerHTML = svg;
+}
+
+function renderAllTables() {
+  const data = SOURCE_TABLES[activeSrc.id];
+  if (!data) return;
+  renderT1(data.t1);
+  renderT2(data.t2);
+  renderF1(data.f1);
+}
+
 // ══════════════════════════════════════════════════════
 // INIT
 // ══════════════════════════════════════════════════════
 buildSourceBar();
 buildSidebar();
 buildWelcomePanel();
+renderAllTables();
 
 document.getElementById('qInput').addEventListener('keydown', e => {
   if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleRun(); }
