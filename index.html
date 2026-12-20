@@ -261,7 +261,7 @@ const SOURCES = [
           {depression_status:'CRC + Depression',patients:89,readmissions:28,readmit_rate_pct:31.5},
           {depression_status:'CRC only',patients:258,readmissions:48,readmit_rate_pct:18.6},
         ],
-        interp:'CRC patients with comorbid depression had a 31.5% 30-day readmission rate — 69% higher than CRC-only patients (18.6%). This is consistent with Lancet Psychiatry 2023 findings showing disparities in cancer care pathways for patients with mental illness, and with Acta Oncologica 2024 meta-analysis demonstrating 25% increased CRC mortality in patients with severe mental illness.',
+        interp:'CRC patients with comorbid depression had a 31.5% 30-day readmission rate — 69% higher than CRC-only patients (18.6%). These values are generated solely for interface demonstration and do not represent observed clinical outcomes or published evidence.',
       },
       {
         q:'Has the rate of psychiatric diagnoses in CRC patients increased over time?',
@@ -477,8 +477,8 @@ const SOURCES = [
 
   // ── Registry ──────────────────────────────────────────────────────────────
   {
-    id:'registry', label:'Registry', name:'National Cancer Registry (NCR)',
-    location:'Federal / 50 states', patients:48750, dataStd:'SEER / NAACCR',
+    id:'registry', label:'Registry', name:'Synthetic Population Registry',
+    location:'Illustrative coverage', patients:48750, dataStd:'SEER / NAACCR',
     color:'#e05a7a', iconColor:'#7a1a38',
     icon:`<svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#e05a7a;fill:none;stroke-width:1.8;stroke-linecap:round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
     focus:'Population-level CRC epidemiology, staging, survival, psychiatric burden trends',
@@ -825,8 +825,8 @@ const SOURCE_TABLES = {
 
   ehr: {
     t1: {
-      title: "Table 1. Baseline Characteristics of CRC Inpatients by Depression Status — St. Mercy General Hospital EHR",
-      badge: "Source: St. Mercy General Hospital · OMOP CDM v5.4 · n=347 · Mann–Whitney U (continuous); Fisher's exact (categorical)",
+      title: "Table 1. Baseline Characteristics of CRC Inpatients by Depression Status — Synthetic Hospital Dataset EHR",
+      badge: "Source: Synthetic Hospital Dataset · OMOP CDM v5.4 · n=347 · Mann–Whitney U (continuous); Fisher's exact (categorical)",
       headers: ["Characteristic", "Total (N=347)", "Depression (n=134)", "No Depression (n=213)", "P-value"],
       rows: [
         { label:"Age at CRC diagnosis, mean ± SD, years", cls:"", total:"61.4 ± 9.2", dep:"58.7 ± 8.4", nodep:"63.1 ± 9.6", p:"0.001" },
@@ -845,7 +845,7 @@ const SOURCE_TABLES = {
       footnote: "CRC = colorectal cancer; SD = standard deviation. P-values: Mann–Whitney U (continuous); Fisher's exact (categorical)."
     },
     t2: {
-      title: "Table 2. Depression and Clinical Outcomes Among CRC Inpatients — St. Mercy General Hospital",
+      title: "Table 2. Depression and Clinical Outcomes Among CRC Inpatients — Synthetic Hospital Dataset",
       badge: "Crude HR = incidence rate ratio. Adjusted for age and sex. Source: OMOP CDM v5.4 · n=347",
       panels: [
         {
@@ -880,7 +880,7 @@ const SOURCE_TABLES = {
       footnote: "OR = odds ratio; HR = hazard ratio; CI = confidence interval; LOS = length of stay. †Adjusted via logistic regression. P-values: Fisher's exact (crude); Wald test (adjusted)."
     },
     f1: {
-      title: "Figure 1. Patient Flow Diagram — St. Mercy General Hospital EHR",
+      title: "Figure 1. Patient Flow Diagram — Synthetic Hospital Dataset EHR",
       footnote: "CRC = colorectal cancer (OMOP SNOMED 4283893); MDD = major depressive disorder (SNOMED 35615573); LOS = length of stay; HR = odds ratio; CI = confidence interval.",
       boxes: [
         { y:18,  label:"Hospital EHR encounters screened", sub:"St. Mercy General · OMOP CDM v5.4", n:"N = 847", color:"#4a9eff" },
@@ -957,7 +957,7 @@ const SOURCE_TABLES = {
       title: "Figure 1. Patient Flow Diagram — MedRx Pharmacy Network Claims",
       footnote: "PDC = proportion of days covered; SSRI = selective serotonin reuptake inhibitor; SNRI = serotonin–norepinephrine reuptake inhibitor; CRC = colorectal cancer; OR = odds ratio; CI = confidence interval.",
       boxes: [
-        { y:18,  label:"Pharmacy claims screened", sub:"MedRx Network · NCPDP D.0 · 42 states", n:"N = 3,841", color:"#1db87a" },
+        { y:18,  label:"Pharmacy claims screened", sub:"Synthetic Pharmacy Dataset · NCPDP D.0 · 42 states", n:"N = 3,841", color:"#1db87a" },
         { y:118, label:"Met inclusion criteria", sub:"Antidepressant claim + oncology diagnosis", n:"n = 1,240", color:"#1db87a" },
         { y:218, label:"Analytic cohort", sub:"SSRI/SNRI · CRC patients · ≥6 mo follow-up", n:"n = 1,240", color:"#1db87a", highlight:true },
         { y:318, label:"Adherent (PDC ≥ 0.8)", sub:"Mean PDC 0.91", n:"n = 519", color:"#1db87a", split:"left" },
@@ -971,8 +971,8 @@ const SOURCE_TABLES = {
 
   insurance: {
     t1: {
-      title: "Table 1. Baseline Characteristics by Psychiatric Comorbidity — BlueCross Shield National Claims",
-      badge: "Source: BlueCross Shield National · X12 837/835 · n=8,420 · Mann–Whitney U / Fisher's exact",
+      title: "Table 1. Baseline Characteristics by Psychiatric Comorbidity — Synthetic Insurance Dataset Claims",
+      badge: "Source: Synthetic Insurance Dataset · X12 837/835 · n=8,420 · Mann–Whitney U / Fisher's exact",
       headers: ["Characteristic", "Total (N=8,420)", "MDD + Anxiety (n=848)", "MDD only (n=2,526)", "No Psych Dx (n=5,046)", "P-value"],
       rows: [
         { label:"Age, mean ± SD, years", cls:"", total:"59.1 ± 10.8", dep:"56.4 ± 9.7", nodep:"57.8 ± 10.2", nodep2:"60.3 ± 11.1", p:"<0.001" },
@@ -990,7 +990,7 @@ const SOURCE_TABLES = {
       wide: true
     },
     t2: {
-      title: "Table 2. Psychiatric Comorbidity and Healthcare Cost Outcomes — BlueCross Shield National",
+      title: "Table 2. Psychiatric Comorbidity and Healthcare Cost Outcomes — Synthetic Insurance Dataset",
       badge: "Source: X12 837/835 claims · n=8,420 · Reference group: CRC with no psychiatric diagnosis",
       panels: [
         {
@@ -1026,7 +1026,7 @@ const SOURCE_TABLES = {
       footnote: "OR = odds ratio; CI = confidence interval; MDD = major depressive disorder. Cost ratios from generalized linear model with log link and gamma distribution. Reference: no psychiatric diagnosis."
     },
     f1: {
-      title: "Figure 1. Claims Flow Diagram — BlueCross Shield National Insurance Claims",
+      title: "Figure 1. Claims Flow Diagram — Synthetic Insurance Dataset Insurance Claims",
       footnote: "MDD = major depressive disorder; CRC = colorectal cancer (ICD-10 C18–C20); ER = emergency room; OR = odds ratio; CI = confidence interval.",
       boxes: [
         { y:18,  label:"Insurance members screened", sub:"BlueCross Shield · X12 837/835 · 31 states", n:"N = 41,280", color:"#f5a623" },
@@ -1043,8 +1043,8 @@ const SOURCE_TABLES = {
 
   registry: {
     t1: {
-      title: "Table 1. Baseline Characteristics by Cancer Stage at Diagnosis — National Cancer Registry (NCR)",
-      badge: "Source: National Cancer Registry · SEER/NAACCR · n=48,750 · Mann–Whitney U / Fisher's exact / Chi-square",
+      title: "Table 1. Baseline Characteristics by Cancer Stage at Diagnosis — Synthetic Population Registry",
+      badge: "Source: Synthetic Population Registry · SEER/NAACCR · n=48,750 · Mann–Whitney U / Fisher's exact / Chi-square",
       headers: ["Characteristic", "Stage I (n=9,840)", "Stage II (n=12,310)", "Stage III (n=14,820)", "Stage IV (n=11,780)", "P-value"],
       rows: [
         { label:"Age at diagnosis, mean ± SD", cls:"", total:"58.2 ± 12.1", dep:"54.1 ± 11.4", nodep:"57.8 ± 11.9", nodep2:"60.4 ± 12.3", p:"<0.001" },
@@ -1064,7 +1064,7 @@ const SOURCE_TABLES = {
       wide: true
     },
     t2: {
-      title: "Table 2. Psychiatric Comorbidity and 5-Year Survival by Cancer Stage — National Cancer Registry",
+      title: "Table 2. Psychiatric Comorbidity and 5-Year Survival by Cancer Stage — Synthetic Population Registry",
       badge: "Source: SEER/NAACCR · n=48,750 · HR from Cox proportional hazards model · Reference: no psychiatric diagnosis",
       panels: [
         {
@@ -1100,10 +1100,10 @@ const SOURCE_TABLES = {
       footnote: "HR = hazard ratio; CI = confidence interval; pp = percentage points; psych dx = psychiatric diagnosis. †Cox proportional hazards model adjusted for stage, age at diagnosis, sex, and urbanicity. Reference: no psychiatric diagnosis."
     },
     f1: {
-      title: "Figure 1. Population Flow Diagram — National Cancer Registry (NCR)",
+      title: "Figure 1. Population Flow Diagram — Synthetic Population Registry",
       footnote: "CRC = colorectal cancer (ICD-10 C18–C20; NAACCR site codes 18.0–20.9); MDD = major depressive disorder; AJCC = American Joint Committee on Cancer; HR = hazard ratio; CI = confidence interval.",
       boxes: [
-        { y:18,  label:"Registry records screened", sub:"National Cancer Registry · SEER/NAACCR · 50 states", n:"N = 112,480", color:"#e05a7a" },
+        { y:18,  label:"Registry records screened", sub:"Synthetic Population Registry · SEER/NAACCR · 50 states", n:"N = 112,480", color:"#e05a7a" },
         { y:118, label:"Met CRC inclusion criteria", sub:"ICD-10 C18–C20 · First primary · 2014–2023", n:"n = 48,750", color:"#e05a7a" },
         { y:218, label:"Analytic cohort", sub:"Median follow-up 5.2 years · 4 AJCC stages", n:"n = 48,750", color:"#e05a7a", highlight:true },
         { y:318, label:"Any Psychiatric Diagnosis", sub:"MDD and/or anxiety disorder", n:"n = 28,982", color:"#e05a7a", split:"left" },
