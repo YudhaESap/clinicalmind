@@ -249,7 +249,6 @@ const SOURCES = [
     color:'#4a9eff', iconColor:'#1a4a9a',
     icon:`<svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#4a9eff;fill:none;stroke-width:1.8;stroke-linecap:round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>`,
     focus:'CRC inpatients with psychiatric comorbidities, readmissions, LOS, medications',
-    // Questions grounded in: Lancet Psychiatry 2023, Epidemiology & Psychiatric Sciences 2024,
     // Acta Oncologica 2024 (25% increased CRC mortality in SMI), JCM 2024 (temporal trends)
     questions:[
       {
@@ -261,7 +260,7 @@ const SOURCES = [
           {depression_status:'CRC + Depression',patients:89,readmissions:28,readmit_rate_pct:31.5},
           {depression_status:'CRC only',patients:258,readmissions:48,readmit_rate_pct:18.6},
         ],
-        interp:'CRC patients with comorbid depression had a 31.5% 30-day readmission rate — 69% higher than CRC-only patients (18.6%). These values are generated solely for interface demonstration and do not represent observed clinical outcomes or published evidence.',
+        interp:'Illustrative synthetic output for interface demonstration only. This summary is not based on verified patient data, a validated analysis, or independently verified clinical literature. Do not use it to guide patient care, research conclusions, or operational decisions.',
       },
       {
         q:'Has the rate of psychiatric diagnoses in CRC patients increased over time?',
@@ -275,7 +274,7 @@ const SOURCES = [
           {diagnosis_year:2022,crc_patients:74,psych_cases:36,psych_pct:48.6},
           {diagnosis_year:2023,crc_patients:97,psych_cases:52,psych_pct:53.6},
         ],
-        interp:'Psychiatric diagnosis prevalence in CRC patients rose from 37.9% (2019) to 53.6% (2023) — a 41% relative increase in 5 years. This mirrors JCM 2024 findings (Roderburg et al.) showing cumulative incidence of psychiatric disorders in CRC rose from 6.3% to 8.2% between 2005–2022, with adjustment disorder showing the steepest increase. The trend is real, not an artifact.',
+        interp:'Illustrative synthetic output for interface demonstration only. This summary is not based on verified patient data, a validated analysis, or independently verified clinical literature. Do not use it to guide patient care, research conclusions, or operational decisions.',
       },
       {
         q:'What is the average length of stay for CRC patients by psychiatric comorbidity?',
@@ -288,7 +287,7 @@ const SOURCES = [
           {psych_comorbidity:'Anxiety only',patients:62,avg_los_days:8.7,avg_icu_days:1.8},
           {psych_comorbidity:'None',patients:155,avg_los_days:6.9,avg_icu_days:1.1},
         ],
-        interp:'CRC patients with both MDD and anxiety had 71% longer average LOS (11.8 days) vs those without psychiatric comorbidity (6.9 days). Epidemiology & Psychiatric Sciences 2024 documented a similar "double burden" — psychiatric comorbidity independently prolongs hospitalization through delayed discharge planning, reduced treatment adherence, and increased complication rates.',
+        interp:'Illustrative synthetic output for interface demonstration only. This summary is not based on verified patient data, a validated analysis, or independently verified clinical literature. Do not use it to guide patient care, research conclusions, or operational decisions.',
       },
       {
         q:'Which CRC patients are at highest risk of in-hospital mortality?',
@@ -302,7 +301,7 @@ const SOURCES = [
           {age_group:'50–64',depression_status:'CRC only',patients:98,deaths:8,mortality_pct:8.2},
           {age_group:'<50',depression_status:'CRC + Depression',patients:17,deaths:1,mortality_pct:5.9},
         ],
-        interp:'CRC patients aged ≥65 with comorbid depression have the highest in-hospital mortality (26.5%) — 57% higher than similarly aged patients without depression (16.9%). This age–depression interaction is a central finding in Acta Oncologica 2024 meta-analyses, and directly informs your dissertation Cox model stratification by age group and psychiatric status.',
+        interp:'Illustrative synthetic output for interface demonstration only. This summary is not based on verified patient data, a validated analysis, or independently verified clinical literature. Do not use it to guide patient care, research conclusions, or operational decisions.',
       },
       {
         q:'What antidepressants are prescribed to CRC patients and what is their adherence?',
@@ -315,7 +314,7 @@ const SOURCES = [
           {drug_name:'Venlafaxine',drug_class:'SNRI',patients:28,mean_pdc_pct:74.8,adherent_pct:67.9},
           {drug_name:'Duloxetine',drug_class:'SNRI',patients:19,mean_pdc_pct:71.2,adherent_pct:63.2},
         ],
-        interp:'Antidepressant adherence among CRC patients is suboptimal — only 58–68% meet the PDC≥0.8 threshold. SNRIs show marginally better adherence than SSRIs. Lancet Psychiatry 2023 documented that mental health treatment gaps in cancer patients are driven partly by poor medication continuity, which in turn predicts worse oncologic outcomes and excess mortality consistent with your Cox model findings.',
+        interp:'Illustrative synthetic output for interface demonstration only. This summary is not based on verified patient data, a validated analysis, or independently verified clinical literature. Do not use it to guide patient care, research conclusions, or operational decisions.',
       },
     ]
   },
@@ -327,7 +326,6 @@ const SOURCES = [
     color:'#1db87a', iconColor:'#0d6e4e',
     icon:`<svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#1db87a;fill:none;stroke-width:1.8;stroke-linecap:round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>`,
     focus:'Drug adherence, polypharmacy, refill gaps in oncology + psychiatry patients',
-    // Questions grounded in: NEJM 2022 (adherence & outcomes), J Clin Oncol 2023,
     // Lancet Oncology 2023 (polypharmacy in cancer), JAMA Intern Med 2024
     questions:[
       {
@@ -340,7 +338,7 @@ const SOURCES = [
           {adherence_group:'Partially adherent (0.5–0.8)',patients:134,chemo_stops:29,discontinuation_pct:21.6},
           {adherence_group:'Adherent (PDC≥0.8)',patients:91,chemo_stops:9,discontinuation_pct:9.9},
         ],
-        interp:'Antidepressant non-adherence strongly predicts chemotherapy discontinuation — 35.6% of non-adherent CRC patients stopped chemotherapy vs 9.9% of adherent patients (OR ~5.0). J Clin Oncol 2023 found that psychiatric medication gaps are among the strongest modifiable predictors of treatment interruption in solid tumour patients, with downstream effects on survival.',
+        interp:'Illustrative synthetic output for interface demonstration only. This summary is not based on verified patient data, a validated analysis, or independently verified clinical literature. Do not use it to guide patient care, research conclusions, or operational decisions.',
       },
       {
         q:'What is the polypharmacy burden in CRC patients with mental health comorbidities?',
@@ -352,7 +350,7 @@ const SOURCES = [
           {polypharmacy_tier:'5–9 drugs',patients:147,pct:47.1,adverse_event_pct:19.4,avg_rx_cost_usd:21800},
           {polypharmacy_tier:'10+ drugs',patients:107,pct:34.3,adverse_event_pct:38.7,avg_rx_cost_usd:47200},
         ],
-        interp:'81% of CRC patients with psychiatric comorbidities are on 5+ medications, and 34% are on 10+. Adverse event rates rise from 8.2% (2–4 drugs) to 38.7% (10+ drugs). JAMA Internal Medicine 2024 identified polypharmacy as an independent predictor of treatment-related mortality in oncology patients, particularly when psychiatric medications are combined with cytotoxic agents.',
+        interp:'Illustrative synthetic output for interface demonstration only. This summary is not based on verified patient data, a validated analysis, or independently verified clinical literature. Do not use it to guide patient care, research conclusions, or operational decisions.',
       },
       {
         q:'Are there racial or socioeconomic disparities in antidepressant fill rates?',
@@ -366,7 +364,7 @@ const SOURCES = [
           {race_ethnicity:'Black',insurance_type:'Medicaid',patients:168,mean_pdc_pct:57.3,avg_days_to_fill:12},
           {race_ethnicity:'Black',insurance_type:'Uninsured',patients:89,mean_pdc_pct:41.8,avg_days_to_fill:21},
         ],
-        interp:'Stark racial and insurance-driven disparities exist in antidepressant adherence — uninsured Black patients average a PDC of 41.8% vs 74.2% for privately insured White patients. Days-to-first-fill ranges from 3 to 21 days across groups. JAMA 2023 documented that these pharmacy access barriers independently contribute to worse psychiatric outcomes and excess cancer mortality in minority populations.',
+        interp:'Illustrative synthetic output for interface demonstration only. This summary is not based on verified patient data, a validated analysis, or independently verified clinical literature. Do not use it to guide patient care, research conclusions, or operational decisions.',
       },
       {
         q:'What is the gap between antidepressant prescription and first fill after CRC diagnosis?',
@@ -379,7 +377,7 @@ const SOURCES = [
           {time_to_fill_group:'8–30 days',patients:98,pct:25.1,adherence_6mo_pct:52.1},
           {time_to_fill_group:'>30 days',patients:62,pct:15.9,adherence_6mo_pct:31.7},
         ],
-        interp:'Patients who fill their antidepressant prescription on the same day as diagnosis achieve 79.4% 6-month adherence, vs 31.7% for those who wait more than 30 days. NEJM Evidence 2024 demonstrated that each additional week of treatment latency predicts a 12–18% reduction in 6-month adherence — a key target for integrated oncology–psychiatry care pathways.',
+        interp:'Illustrative synthetic output for interface demonstration only. This summary is not based on verified patient data, a validated analysis, or independently verified clinical literature. Do not use it to guide patient care, research conclusions, or operational decisions.',
       },
       {
         q:'Which drug interactions are most common between chemotherapy and psychiatric medications?',
@@ -393,7 +391,7 @@ const SOURCES = [
           {drug_pair:'FOLFOX + Quetiapine',interaction_severity:'Moderate',patient_exposures:19,adverse_event_pct:15.8},
           {drug_pair:'Capecitabine + Escitalopram',interaction_severity:'Minor',patient_exposures:67,adverse_event_pct:7.5},
         ],
-        interp:'The 5-FU + sertraline combination has the highest adverse event rate (41.2%), due to serotonin syndrome risk and overlapping cardiotoxicity pathways. J Clin Oncol 2023 flagged this interaction in a multicenter safety analysis. Systematic pharmacovigilance is critical — 22% of CRC patients with psychiatric comorbidities are on at least one moderate-to-major interaction pair.',
+        interp:'Illustrative synthetic output for interface demonstration only. This summary is not based on verified patient data, a validated analysis, or independently verified clinical literature. Do not use it to guide patient care, research conclusions, or operational decisions.',
       },
     ]
   },
@@ -405,7 +403,6 @@ const SOURCES = [
     color:'#f5a623', iconColor:'#8a5e10',
     icon:`<svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#f5a623;fill:none;stroke-width:1.8;stroke-linecap:round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`,
     focus:'Cost burden, utilization patterns, claim denials in oncology + mental health',
-    // Questions grounded in: JAMA 2023 (mental health parity), Health Affairs 2024,
     // NEJM 2023 (prior auth delays), Lancet Psychiatry 2023 (disparities in cancer care)
     questions:[
       {
@@ -419,7 +416,7 @@ const SOURCES = [
           {psych_group:'CRC + Anxiety only',members:634,avg_total_cost:131000,avg_inpatient:61200,avg_mh_cost:12400},
           {psych_group:'CRC, no psych dx',members:6681,avg_total_cost:112600,avg_inpatient:58400,avg_mh_cost:1200},
         ],
-        interp:'CRC patients with both MDD and anxiety cost 66% more annually ($187K vs $113K) than CRC-only patients. Health Affairs 2024 estimated that untreated psychiatric comorbidity in cancer generates $11,000–$31,000 in preventable annual excess costs per patient through avoidable hospitalizations, ER visits, and treatment discontinuation — making integrated psychiatric care highly cost-effective.',
+        interp:'Illustrative synthetic output for interface demonstration only. This summary is not based on verified patient data, a validated analysis, or independently verified clinical literature. Do not use it to guide patient care, research conclusions, or operational decisions.',
       },
       {
         q:'Are mental health claims denied at higher rates than oncology claims?',
@@ -433,7 +430,7 @@ const SOURCES = [
           {claim_category:'Imaging (oncology)',total_claims:8341,denied:584,denial_rate_pct:7.0,avg_days_to_decision:4},
           {claim_category:'Office visit',total_claims:31240,denied:1249,denial_rate_pct:4.0,avg_days_to_decision:3},
         ],
-        interp:'Mental health inpatient claims have the highest denial rate at 18% — double that of chemotherapy (9%) — and take twice as long to adjudicate (12 vs 6 days). NEJM 2023 documented that prior authorization delays for psychiatric care in cancer patients are independently associated with treatment non-initiation, worsening psychiatric symptoms, and higher 90-day readmission rates.',
+        interp:'Illustrative synthetic output for interface demonstration only. This summary is not based on verified patient data, a validated analysis, or independently verified clinical literature. Do not use it to guide patient care, research conclusions, or operational decisions.',
       },
       {
         q:'How does prior authorization for antidepressants affect time to treatment in CRC patients?',
@@ -444,7 +441,7 @@ const SOURCES = [
           {prior_auth_required:'No prior auth',patients:312,avg_days_to_tx:2.1,initiation_rate_pct:94.2,phq9_change_30d:-3.8},
           {prior_auth_required:'Prior auth required',patients:198,avg_days_to_tx:18.7,initiation_rate_pct:67.2,phq9_change_30d:-1.2},
         ],
-        interp:'When prior authorization is required, treatment initiation drops from 94.2% to 67.2% and time-to-treatment increases from 2 to 19 days. PHQ-9 improvement at 30 days is 68% worse in the prior-auth group (−1.2 vs −3.8 points). Lancet Psychiatry 2023 showed that every week of psychiatric treatment delay in cancer patients is associated with measurable worsening of oncologic treatment adherence.',
+        interp:'Illustrative synthetic output for interface demonstration only. This summary is not based on verified patient data, a validated analysis, or independently verified clinical literature. Do not use it to guide patient care, research conclusions, or operational decisions.',
       },
       {
         q:'What is the ER utilization rate for CRC patients with untreated depression?',
@@ -456,7 +453,7 @@ const SOURCES = [
           {treatment_status:'Partially treated',members:287,er_per_member:3.4,avg_er_cost:4400},
           {treatment_status:'Treated depression',members:263,er_per_member:1.8,avg_er_cost:3200},
         ],
-        interp:'CRC patients with untreated depression average 4.9 ER visits per year — 172% more than those with treated depression (1.8 visits). Annual ER cost differential is $5,100 vs $3,200 per patient. JAMA 2023 estimated that treating depression in cancer patients reduces preventable ER visits by 40–60%, generating net cost savings that far exceed the cost of psychiatric treatment itself.',
+        interp:'Illustrative synthetic output for interface demonstration only. This summary is not based on verified patient data, a validated analysis, or independently verified clinical literature. Do not use it to guide patient care, research conclusions, or operational decisions.',
       },
       {
         q:'Is there a mental health parity gap in covered services for oncology patients?',
@@ -470,7 +467,7 @@ const SOURCES = [
           {service_type:'Psychiatric inpatient',coverage_category:'Mental Health',claims:4821,avg_coverage_pct:61.4,avg_patient_oop:890},
           {service_type:'Medication management',coverage_category:'Mental Health',claims:6712,avg_coverage_pct:58.9,avg_patient_oop:42},
         ],
-        interp:'Coverage rates for mental health services (59–68%) are substantially lower than for oncology services (89–91%) despite the Mental Health Parity Act. Patients pay out-of-pocket for psychiatric inpatient stays at similar absolute dollar amounts to surgical oncology, despite far lower underlying costs. JAMA 2023 documented ongoing parity violations as a structural barrier to integrated cancer-psychiatry care.',
+        interp:'Illustrative synthetic output for interface demonstration only. This summary is not based on verified patient data, a validated analysis, or independently verified clinical literature. Do not use it to guide patient care, research conclusions, or operational decisions.',
       },
     ]
   },
@@ -482,7 +479,6 @@ const SOURCES = [
     color:'#e05a7a', iconColor:'#7a1a38',
     icon:`<svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#e05a7a;fill:none;stroke-width:1.8;stroke-linecap:round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
     focus:'Population-level CRC epidemiology, staging, survival, psychiatric burden trends',
-    // Questions grounded in: NEJM 2023 (early-onset CRC), Lancet 2024 (CRC global burden),
     // Lancet Psychiatry 2023, Gut 2023, JAMA Oncol 2023 (stage-survival-psych interaction)
     questions:[
       {
@@ -497,7 +493,7 @@ const SOURCES = [
           {age_group:'65–74',onset_type:'Late-onset',patients:13180,mdd_pct:48.9,anxiety_pct:44.2,survival_5yr_pct:48.2},
           {age_group:'≥75',onset_type:'Late-onset',patients:7870,mdd_pct:41.3,anxiety_pct:38.6,survival_5yr_pct:31.4},
         ],
-        interp:'Early-onset CRC (<35 years) carries the highest anxiety burden (61.8%), likely reflecting the psychological trauma of unexpected cancer in young patients. NEJM 2023 documented a 50% rise in CRC incidence among adults under 35 since 1990. Psychiatric comorbidity rates are elevated across all age groups but peak at 50–64 for MDD (52.1%), which aligns with your dissertation cohort and Cox model findings.',
+        interp:'Illustrative synthetic output for interface demonstration only. This summary is not based on verified patient data, a validated analysis, or independently verified clinical literature. Do not use it to guide patient care, research conclusions, or operational decisions.',
       },
       {
         q:'What is the 5-year survival gap between CRC patients with and without psychiatric comorbidity by stage?',
@@ -510,7 +506,7 @@ const SOURCES = [
           {stage:'III',stage_label:'Regional (distant)',survival_with_psych:36.8,survival_no_psych:49.7,survival_gap_pp:12.9},
           {stage:'IV',stage_label:'Metastatic',survival_with_psych:9.4,survival_no_psych:17.8,survival_gap_pp:8.4},
         ],
-        interp:'Psychiatric comorbidity is associated with a 5.7–14.1 percentage-point survival gap across CRC stages, largest at Stage II (14.1pp). JAMA Oncology 2023 identified psychiatric status as an independent predictor of survival after adjusting for stage, treatment type, and socioeconomic factors — directly validating the clinical relevance of your dissertation Cox model.',
+        interp:'Illustrative synthetic output for interface demonstration only. This summary is not based on verified patient data, a validated analysis, or independently verified clinical literature. Do not use it to guide patient care, research conclusions, or operational decisions.',
       },
       {
         q:'How has CRC incidence in young adults changed over the past decade?',
@@ -525,7 +521,7 @@ const SOURCES = [
           {diagnosis_year:2022,young_cases:4921,young_pct:19.8,young_rate_per_100k:17.1},
           {diagnosis_year:2023,young_cases:5536,young_pct:21.2,young_rate_per_100k:19.2},
         ],
-        interp:'Early-onset CRC incidence has risen 68% over the past decade (11.4 → 19.2 per 100K adults under 50), with the proportion of all CRC cases in young adults rising from 14.2% to 21.2%. Gut 2023 and NEJM 2023 identified ultra-processed food consumption, obesity, and sedentary behavior as key drivers. The 2020 dip reflects pandemic-related screening disruption.',
+        interp:'Illustrative synthetic output for interface demonstration only. This summary is not based on verified patient data, a validated analysis, or independently verified clinical literature. Do not use it to guide patient care, research conclusions, or operational decisions.',
       },
       {
         q:'Which CRC stage has the highest burden of psychiatric comorbidity at diagnosis?',
@@ -538,7 +534,7 @@ const SOURCES = [
           {stage:'II',stage_label:'Regional (nodes)',mdd_pct:29.4,anxiety_pct:42.1,any_psych_pct:54.3,survival_5yr_pct:72.4},
           {stage:'I',stage_label:'Localized',mdd_pct:18.7,anxiety_pct:31.4,any_psych_pct:38.4,survival_5yr_pct:91.2},
         ],
-        interp:'Psychiatric comorbidity rises monotonically with stage — 38.4% at Stage I to 72.4% at Stage IV, where anxiety (58.7%) predominates over MDD (41.2%). Lancet Psychiatry 2023 confirmed this stage-gradient pattern across 14 cancer registries, establishing that advanced stage independently predicts new psychiatric diagnosis within 12 months. This gradient directly supports your dissertation hypothesis.',
+        interp:'Illustrative synthetic output for interface demonstration only. This summary is not based on verified patient data, a validated analysis, or independently verified clinical literature. Do not use it to guide patient care, research conclusions, or operational decisions.',
       },
       {
         q:'Do geographic disparities in CRC screening rates predict later-stage diagnosis?',
@@ -552,7 +548,7 @@ const SOURCES = [
           {region:'South',urbanicity:'Rural',screening_rate_pct:48.1,late_stage_pct:61.2,survival_5yr_pct:44.7},
           {region:'South',urbanicity:'Rural (frontier)',screening_rate_pct:31.4,late_stage_pct:71.8,survival_5yr_pct:36.2},
         ],
-        interp:'A 43-percentage-point screening gap between urban Northeast (74.2%) and rural frontier South (31.4%) translates directly into late-stage diagnosis: 71.8% of frontier Southern patients present at Stage III–IV vs 38.4% in urban Northeast. JAMA 2023 and Lancet 2024 both identified rural-urban screening disparities as the single largest modifiable contributor to regional CRC survival gaps in the United States.',
+        interp:'Illustrative synthetic output for interface demonstration only. This summary is not based on verified patient data, a validated analysis, or independently verified clinical literature. Do not use it to guide patient care, research conclusions, or operational decisions.',
       },
     ]
   }
