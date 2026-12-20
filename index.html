@@ -811,7 +811,7 @@ function renderHistory() {
       <div class="hist-label">Recent queries</div>
       ${h.map((item,i) => `<div class="hist-item" onclick="replayHistory(${history.length-1-i})">
         <div class="dot" style="background:${item.srcColor}"></div>
-        <span class="hist-q">${item.q}</span>
+        <span class="hist-q">${esc(String(item.q))}</span>
         <span class="hist-n">${item.entry.rows.length} rows</span>
       </div>`).join('')}
     </div>` : '';
