@@ -1,151 +1,72 @@
-# ClinicalMind 🧠
+# ClinicalMind
 
-**Natural Language Analytics Agent for Real-World Clinical Evidence**
+**A research analytics experience for exploring structured healthcare data with natural-language questions.**
 
-> Built for the [AI and Big Data Expo — Intelligent Enterprise Solutions Hackathon](https://lablab.ai/ai-hackathons/techex-intelligent-enterprise-solutions-hackathon) · May 11–19, 2026
+[![Live demonstration](https://img.shields.io/badge/Live%20demo-clinicalmind.live-2563eb?style=for-the-badge)](https://clinicalmind.live)
 
-[![Demo](https://img.shields.io/badge/Live%20Demo-clinicalmind.live-blue?style=for-the-badge)](https://clinicalmind.live)
+ClinicalMind explores how clinical researchers and healthcare analytics teams can move from a research question to a structured data-analysis workflow through a more accessible interface.
 
----
+For an overview of the product, visit **[clinicalmind.live](https://clinicalmind.live)**.
 
-## What It Does
+## What the public demonstration shows
 
-ClinicalMind lets clinicians, researchers, and healthcare analysts ask clinical questions in plain English — and get instant SQL, results, visualizations, and publication-ready clinical interpretations.
+The public demonstration illustrates product concepts such as:
 
-**No SQL knowledge required. No data science background needed. Just ask.**
+- Asking research questions in natural language.
+- Exploring example healthcare data and analysis workflows.
+- Reviewing tabular and visual summaries.
+- Presenting research-oriented outputs in a familiar workspace.
 
-```
-"Do CRC patients with depression have higher 30-day readmission rates?"
-→ Generates OMOP SQL → Executes → Chart + Table + Clinical Interpretation
-→ Exports submission-ready Table 1, Table 2, Figure 1 (JAMA/Lancet style)
-```
+The experience is intended to communicate the product direction and user workflow. Demonstration outputs should not be interpreted as evidence of clinical validity, production performance, or results from a real healthcare institution.
 
----
+## Public demo and private platform
 
-## Key Features
+This repository is a **public-facing demonstration**. It is not the distribution channel for the complete ClinicalMind platform.
 
-- 🔍 **Natural Language to SQL** — Ask in plain English, get validated DuckDB queries
-- 🏥 **Multi-Source Simulation** — Hospital EHR, Pharmacy Claims, Insurance Claims, Population Registry
-- 📊 **Instant Visualization** — Bar charts, results tables, clinical interpretation
-- 📄 **Publication-Ready Outputs** — CONSORT Figure 1, JAMA-style Table 1 & Table 2 with p-values, HRs, 95% CIs
-- 🌐 **Zero Infrastructure** — Fully offline-capable single HTML file
-- 📚 **Journal-Grounded Questions** — Research questions derived from NEJM, JAMA, Lancet, Lancet Psychiatry, Acta Oncologica 2023–2024
+The private platform, production services, confidential implementation details, credentials, and customer environments are maintained separately and are not offered through this repository.
 
----
+The public demo may contain illustrative interface logic and sample content so that visitors can understand the experience. Browser-delivered code is visible to visitors; confidential logic and secrets must remain server-side and outside public source control.
 
-## Simulated Data Sources
+## Intended audience
 
-| Source | Organization | Standard | Patients | Focus |
-|---|---|---|---|---|
-| 🏥 Hospital EHR | St. Mercy General, Chicago | OMOP CDM v5.4 | 347 | Readmissions, LOS, mortality |
-| 💊 Pharmacy | MedRx Network, Nationwide | NCPDP D.0 | 1,240 | Adherence, polypharmacy, refill gaps |
-| 🛡 Insurance | BlueCross Shield National | X12 837/835 | 8,420 | Costs, claim denials, ER utilization |
-| 🌐 Registry | National Cancer Registry | SEER/NAACCR | 48,750 | Staging, survival, geographic trends |
+ClinicalMind is being developed for conversations with:
 
----
+- Academic medical and clinical research teams.
+- Healthcare data science and informatics groups.
+- Real-world evidence and clinical research organizations.
+- Healthcare technology teams evaluating research analytics workflows.
 
-## Clinical Context
+Institutional evaluation, partnerships, and deployment discussions are welcome.
 
-ClinicalMind was built on real dissertation research:
+## Responsible use
 
-- **Domain:** Colorectal cancer (CRC) + psychiatric comorbidities (depression, anxiety)
-- **Dataset:** OMOP CDM v5.4 (TriNetX / OHDSI-compatible)
-- **Methods:** Cox proportional hazards model, Mantel–Haenszel adjustment, CONSORT reporting
-- **Key Finding:** CRC patients with comorbid MDD show 25% excess mortality (HR 0.48, 95% CI 0.05–4.61) — consistent with Acta Oncologica 2024 meta-analysis
+ClinicalMind's public demonstration is for product illustration and technical discussion only.
 
----
+- Do not use it to diagnose, treat, monitor, or make decisions about an individual patient.
+- Do not enter personal, identifiable, confidential, or otherwise restricted health information.
+- Example content and outputs are illustrative and must be independently checked.
+- The demonstration is not a substitute for professional clinical judgment, validated research processes, or institutional governance.
+- Any real-world institutional deployment requires appropriate privacy, security, validation, regulatory, and governance review.
 
-## Tech Stack
+## Technology and intellectual property
 
-| Layer | Technology |
-|---|---|
-| AI Agent | Claude claude-sonnet-4-20250514 (Anthropic) |
-| Query Engine | DuckDB (in-memory, OMOP CDM v5.4) |
-| Backend | FastAPI + Python + Uvicorn |
-| Frontend | Vanilla HTML/CSS/JS + Chart.js |
-| Standards | OMOP CDM, NCPDP D.0, X12 837/835, SEER/NAACCR |
-| Deploy | GitHub Pages + Custom Domain |
+ClinicalMind is an independently developed product by **Yudha E. Saputra, RPh**.
 
----
+This repository does not grant an open-source license or a general right to reuse, redistribute, or commercialize its code or materials. Rights in original content and software remain with their respective rights holders, subject to applicable law and any separate written agreement.
 
-## Repository Structure
+For institutional access, licensing, technical evaluation, or collaboration inquiries, please contact the maintainer before requesting access to any non-public materials.
 
-```
-clinicalmind/
-├── index.html                  # Full demo app (offline, single file)
-├── backend/
-│   ├── app/
-│   │   ├── main.py             # FastAPI app with CORS + static serving
-│   │   ├── api/routes.py       # /api/query, /api/schema, /api/health
-│   │   ├── agent/nl_to_sql.py  # Claude NL→SQL agent with retry loop
-│   │   └── db/connection.py    # DuckDB + mock OMOP dataset
-│   └── requirements.txt
-├── railway.toml                # Railway deployment config
-└── README.md
-```
+## Contact
+
+**Yudha E. Saputra, RPh**  
+Healthcare AI · Health Data Science · Clinical Research
+
+- Product: [clinicalmind.live](https://clinicalmind.live)
+- Portfolio: [yudhaesaputra.netlify.app](https://yudhaesaputra.netlify.app)
+- LinkedIn: [linkedin.com/in/yudhaesaputra](https://www.linkedin.com/in/yudhaesaputra/)
+- GitHub: [@YudhaESap](https://github.com/YudhaESap)
+- Email: [yudha.e.saputra.onwork@gmail.com](mailto:yudha.e.saputra.onwork@gmail.com)
 
 ---
 
-## Quick Start (Local with Live Claude API)
-
-```bash
-# Clone
-git clone https://github.com/YudhaESap/clinicalmind.git
-cd clinicalmind
-
-# Backend
-cd backend
-pip install -r requirements.txt
-cp .env.example .env
-# Add ANTHROPIC_API_KEY to .env
-
-uvicorn app.main:app --reload
-# → http://localhost:8000
-```
-
-The backend serves `index.html` at `/` — no separate frontend server needed.
-
----
-
-## Demo (Offline, No API Key)
-
-Just open `index.html` in any browser. The offline demo includes:
-- 4 pre-loaded healthcare data sources
-- 20 journal-grounded clinical questions
-- Instant results with charts and interpretations
-- Publication-ready Table 1, Table 2, Figure 1
-
----
-
-## Research Questions (Journal-Grounded)
-
-Questions are derived from real research in top clinical journals:
-
-**Lancet Psychiatry 2023** — Disparities in cancer care for patients with mental illness  
-**NEJM 2023** — Rising incidence of early-onset colorectal cancer  
-**JAMA 2023** — Mental health parity gaps in oncology insurance coverage  
-**Acta Oncologica 2024** — 25% increased CRC mortality in severe mental illness  
-**JCM 2024 (Roderburg et al.)** — Temporal trends of psychiatric disorders in CRC  
-**J Clin Oncol 2023** — Antidepressant non-adherence and chemotherapy discontinuation  
-**Health Affairs 2024** — Economic burden of untreated psychiatric comorbidity in cancer  
-**Gut 2023** — Global trends in young-adult CRC incidence  
-
----
-
-## API Endpoints
-
-| Method | Endpoint | Description |
-|---|---|---|
-| `POST` | `/api/query` | NL question → SQL → results + interpretation |
-| `GET` | `/api/schema` | OMOP CDM table schema |
-| `POST` | `/api/raw-query` | Execute raw DuckDB SQL |
-| `GET` | `/api/health` | Health check |
-
----
-
-## Team
-
-**Yudha**  
-GitHub: [@YudhaESap](https://github.com/YudhaESap)
-
-© 2026 YudhaESap. All rights reserved. Unauthorized use, reproduction, or distribution is prohibited.
+© 2026 Yudha E. Saputra. All rights reserved.
