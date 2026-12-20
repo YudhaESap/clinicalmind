@@ -147,9 +147,13 @@ svg.consort{width:100%}
 .wq-card-cite{font-size:11px;color:var(--text3);font-family:var(--mono)}
 @media(max-width:580px){#welcomeGrid{grid-template-columns:1fr}}
 
+
+.demo-disclosure{position:relative;z-index:1;padding:10px 18px;background:#33270d;border-bottom:1px solid #7a5a1b;color:#ffe2a1;font:500 12px/1.5 'Sora',sans-serif;text-align:center}
+.demo-disclosure strong{color:#fff0c8}
 </style>
 </head>
 <body>
+<div class="demo-disclosure"><strong>SIMULATED DEMONSTRATION</strong> · All datasets, institutions, patient counts, query results and interpretations shown here are illustrative synthetic examples — not real patient data, live institutional data, or validated clinical evidence. Do not use for patient care or research conclusions.</div>
 
 <!-- ══ TOP NAV ══ -->
 <nav class="topnav">
@@ -240,8 +244,8 @@ svg.consort{width:100%}
 const SOURCES = [
   // ── Hospital EHR ─────────────────────────────────────────────────────────
   {
-    id:'ehr', label:'Hospital EHR', name:'St. Mercy General Hospital',
-    location:'Chicago, IL', patients:347, dataStd:'OMOP CDM v5.4',
+    id:'ehr', label:'Hospital EHR', name:'Synthetic Hospital Dataset',
+    location:'Illustrative location', patients:347, dataStd:'OMOP CDM v5.4',
     color:'#4a9eff', iconColor:'#1a4a9a',
     icon:`<svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#4a9eff;fill:none;stroke-width:1.8;stroke-linecap:round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>`,
     focus:'CRC inpatients with psychiatric comorbidities, readmissions, LOS, medications',
@@ -250,18 +254,18 @@ const SOURCES = [
     questions:[
       {
         q:'Do CRC patients with depression have higher 30-day readmission rates?',
-        cite:'Lancet Psychiatry 2023; Acta Oncologica 2024',
+        cite:'Illustrative synthetic example — not a verified literature citation',
         sql:`SELECT depression_status,\n  COUNT(*) AS patients,\n  SUM(readmitted_30d) AS readmissions,\n  ROUND(SUM(readmitted_30d)*100.0/COUNT(*),1) AS readmit_rate_pct\nFROM encounters\nGROUP BY depression_status\nORDER BY readmit_rate_pct DESC`,
         cols:['depression_status','patients','readmissions','readmit_rate_pct'],
         rows:[
           {depression_status:'CRC + Depression',patients:89,readmissions:28,readmit_rate_pct:31.5},
           {depression_status:'CRC only',patients:258,readmissions:48,readmit_rate_pct:18.6},
         ],
-        interp:'CRC patients with comorbid depression had a 31.5% 30-day readmission rate — 69% higher than CRC-only patients (18.6%). This is consistent with Lancet Psychiatry 2023 findings showing disparities in cancer care pathways for patients with mental illness, and with Acta Oncologica 2024 meta-analysis demonstrating 25% increased CRC mortality in patients with severe mental illness.',
+        interp:'CRC patients with comorbid depression had a 31.5% 30-day readmission rate — 69% higher than CRC-only patients (18.6%). These values are generated solely for interface demonstration and do not represent observed clinical outcomes or published evidence.',
       },
       {
         q:'Has the rate of psychiatric diagnoses in CRC patients increased over time?',
-        cite:'JCM 2024 — Roderburg et al.',
+        cite:'Illustrative synthetic example — not a verified literature citation',
         sql:`SELECT diagnosis_year,\n  COUNT(*) AS crc_patients,\n  SUM(has_psych_dx) AS psych_cases,\n  ROUND(SUM(has_psych_dx)*100.0/COUNT(*),1) AS psych_pct\nFROM encounters\nGROUP BY diagnosis_year\nORDER BY diagnosis_year`,
         cols:['diagnosis_year','crc_patients','psych_cases','psych_pct'],
         rows:[
@@ -275,7 +279,7 @@ const SOURCES = [
       },
       {
         q:'What is the average length of stay for CRC patients by psychiatric comorbidity?',
-        cite:'Epidemiology & Psychiatric Sciences 2024',
+        cite:'Illustrative synthetic example — not a verified literature citation',
         sql:`SELECT psych_comorbidity,\n  COUNT(*) AS patients,\n  ROUND(AVG(los_days),1) AS avg_los_days,\n  ROUND(AVG(icu_days),1) AS avg_icu_days,\n  ROUND(AVG(los_days)*100.0/MAX(AVG(los_days)) OVER(),1) AS relative_los_pct\nFROM encounters\nGROUP BY psych_comorbidity\nORDER BY avg_los_days DESC`,
         cols:['psych_comorbidity','patients','avg_los_days','avg_icu_days'],
         rows:[
@@ -288,7 +292,7 @@ const SOURCES = [
       },
       {
         q:'Which CRC patients are at highest risk of in-hospital mortality?',
-        cite:'JAMA 2023; Acta Oncologica 2024',
+        cite:'Illustrative synthetic example — not a verified literature citation',
         sql:`SELECT age_group, depression_status,\n  COUNT(*) AS patients,\n  SUM(in_hospital_death) AS deaths,\n  ROUND(SUM(in_hospital_death)*100.0/COUNT(*),1) AS mortality_pct\nFROM encounters\nGROUP BY age_group, depression_status\nORDER BY mortality_pct DESC`,
         cols:['age_group','depression_status','patients','deaths','mortality_pct'],
         rows:[
@@ -302,7 +306,7 @@ const SOURCES = [
       },
       {
         q:'What antidepressants are prescribed to CRC patients and what is their adherence?',
-        cite:'Lancet Psychiatry 2023; JAMA Oncol 2022',
+        cite:'Illustrative synthetic example — not a verified literature citation',
         sql:`SELECT drug_name, drug_class,\n  COUNT(DISTINCT patient_id) AS patients,\n  ROUND(AVG(pdc_score)*100,1) AS mean_pdc_pct,\n  ROUND(SUM(CASE WHEN pdc_score>=0.8 THEN 1 ELSE 0 END)*100.0/COUNT(*),1) AS adherent_pct\nFROM prescriptions\nWHERE drug_class IN ('SSRI','SNRI','TCA')\n  AND patient_has_crc=TRUE\nGROUP BY drug_name, drug_class\nORDER BY patients DESC`,
         cols:['drug_name','drug_class','patients','mean_pdc_pct','adherent_pct'],
         rows:[
@@ -328,7 +332,7 @@ const SOURCES = [
     questions:[
       {
         q:'Does antidepressant non-adherence predict chemotherapy discontinuation?',
-        cite:'J Clin Oncol 2023; Lancet Oncology 2023',
+        cite:'Illustrative synthetic example — not a verified literature citation',
         sql:`SELECT adherence_group,\n  COUNT(*) AS patients,\n  SUM(chemo_discontinued) AS chemo_stops,\n  ROUND(SUM(chemo_discontinued)*100.0/COUNT(*),1) AS discontinuation_pct\nFROM pharmacy_claims\nWHERE drug_class='SSRI' AND patient_has_crc=TRUE\nGROUP BY adherence_group\nORDER BY discontinuation_pct DESC`,
         cols:['adherence_group','patients','chemo_stops','discontinuation_pct'],
         rows:[
@@ -340,7 +344,7 @@ const SOURCES = [
       },
       {
         q:'What is the polypharmacy burden in CRC patients with mental health comorbidities?',
-        cite:'JAMA Intern Med 2024; Lancet Oncology 2023',
+        cite:'Illustrative synthetic example — not a verified literature citation',
         sql:`SELECT polypharmacy_tier,\n  COUNT(*) AS patients,\n  ROUND(COUNT(*)*100.0/312,1) AS pct,\n  ROUND(AVG(adverse_event_rate)*100,1) AS adverse_event_pct,\n  ROUND(AVG(annual_rx_cost),0) AS avg_rx_cost_usd\nFROM patients\nWHERE has_crc=TRUE AND has_psych_dx=TRUE\nGROUP BY polypharmacy_tier\nORDER BY polypharmacy_tier`,
         cols:['polypharmacy_tier','patients','pct','adverse_event_pct','avg_rx_cost_usd'],
         rows:[
@@ -352,7 +356,7 @@ const SOURCES = [
       },
       {
         q:'Are there racial or socioeconomic disparities in antidepressant fill rates?',
-        cite:'JAMA 2023 — Health equity in oncology pharmacotherapy',
+        cite:'Illustrative synthetic example — not a verified literature citation',
         sql:`SELECT race_ethnicity, insurance_type,\n  COUNT(*) AS patients,\n  ROUND(AVG(pdc_score)*100,1) AS mean_pdc_pct,\n  ROUND(AVG(days_to_first_fill),0) AS avg_days_to_fill\nFROM pharmacy_claims\nWHERE drug_class='SSRI'\nGROUP BY race_ethnicity, insurance_type\nORDER BY mean_pdc_pct DESC`,
         cols:['race_ethnicity','insurance_type','patients','mean_pdc_pct','avg_days_to_fill'],
         rows:[
@@ -366,7 +370,7 @@ const SOURCES = [
       },
       {
         q:'What is the gap between antidepressant prescription and first fill after CRC diagnosis?',
-        cite:'Lancet Psychiatry 2023; NEJM Evidence 2024',
+        cite:'Illustrative synthetic example — not a verified literature citation',
         sql:`SELECT time_to_fill_group,\n  COUNT(*) AS patients,\n  ROUND(COUNT(*)*100.0/SUM(COUNT(*)) OVER(),1) AS pct,\n  ROUND(AVG(adherence_6mo)*100,1) AS adherence_6mo_pct\nFROM first_fill_latency\nWHERE crc_diagnosis_year>=2020\nGROUP BY time_to_fill_group\nORDER BY sort_order`,
         cols:['time_to_fill_group','patients','pct','adherence_6mo_pct'],
         rows:[
@@ -379,7 +383,7 @@ const SOURCES = [
       },
       {
         q:'Which drug interactions are most common between chemotherapy and psychiatric medications?',
-        cite:'J Clin Oncol 2023; Lancet Oncology 2022',
+        cite:'Illustrative synthetic example — not a verified literature citation',
         sql:`SELECT drug_pair, interaction_severity,\n  COUNT(*) AS patient_exposures,\n  ROUND(AVG(adverse_event)*100,1) AS adverse_event_pct,\n  SUM(hospitalization) AS hospitalizations\nFROM drug_interactions\nWHERE chemo_drug IS NOT NULL AND psych_drug IS NOT NULL\nGROUP BY drug_pair, interaction_severity\nORDER BY adverse_event_pct DESC LIMIT 5`,
         cols:['drug_pair','interaction_severity','patient_exposures','adverse_event_pct'],
         rows:[
@@ -396,7 +400,7 @@ const SOURCES = [
 
   // ── Insurance ─────────────────────────────────────────────────────────────
   {
-    id:'insurance', label:'Insurance', name:'BlueCross Shield National',
+    id:'insurance', label:'Insurance', name:'Synthetic Insurance Dataset',
     location:'Multi-state (31 states)', patients:8420, dataStd:'X12 837/835',
     color:'#f5a623', iconColor:'#8a5e10',
     icon:`<svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#f5a623;fill:none;stroke-width:1.8;stroke-linecap:round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`,
@@ -406,7 +410,7 @@ const SOURCES = [
     questions:[
       {
         q:'How much more do CRC patients with psychiatric comorbidity cost the healthcare system?',
-        cite:'Health Affairs 2024; JAMA 2023',
+        cite:'Illustrative synthetic example — not a verified literature citation',
         sql:`SELECT psych_group,\n  COUNT(DISTINCT member_id) AS members,\n  ROUND(AVG(total_annual_cost),0) AS avg_total_cost,\n  ROUND(AVG(inpatient_cost),0) AS avg_inpatient,\n  ROUND(AVG(mental_health_cost),0) AS avg_mh_cost,\n  ROUND((AVG(total_annual_cost)-MIN(AVG(total_annual_cost)) OVER())*100.0\n    /MIN(AVG(total_annual_cost)) OVER(),1) AS excess_cost_pct\nFROM claims\nGROUP BY psych_group\nORDER BY avg_total_cost DESC`,
         cols:['psych_group','members','avg_total_cost','avg_inpatient','avg_mh_cost'],
         rows:[
@@ -419,7 +423,7 @@ const SOURCES = [
       },
       {
         q:'Are mental health claims denied at higher rates than oncology claims?',
-        cite:'NEJM 2023 — Prior authorization and treatment delays; JAMA 2023',
+        cite:'Illustrative synthetic example — not a verified literature citation',
         sql:`SELECT claim_category,\n  COUNT(*) AS total_claims,\n  SUM(denied) AS denied,\n  ROUND(SUM(denied)*100.0/COUNT(*),1) AS denial_rate_pct,\n  ROUND(AVG(days_to_decision),0) AS avg_days_to_decision\nFROM claims\nGROUP BY claim_category\nORDER BY denial_rate_pct DESC`,
         cols:['claim_category','total_claims','denied','denial_rate_pct','avg_days_to_decision'],
         rows:[
@@ -433,7 +437,7 @@ const SOURCES = [
       },
       {
         q:'How does prior authorization for antidepressants affect time to treatment in CRC patients?',
-        cite:'NEJM 2023; Lancet Psychiatry 2023',
+        cite:'Illustrative synthetic example — not a verified literature citation',
         sql:`SELECT prior_auth_required,\n  COUNT(*) AS patients,\n  ROUND(AVG(days_to_treatment),1) AS avg_days_to_tx,\n  ROUND(AVG(treatment_initiated)*100,1) AS initiation_rate_pct,\n  ROUND(AVG(depression_severity_change),2) AS phq9_change_30d\nFROM prior_auth_records\nWHERE crc_patient=TRUE AND drug_class='SSRI'\nGROUP BY prior_auth_required`,
         cols:['prior_auth_required','patients','avg_days_to_tx','initiation_rate_pct','phq9_change_30d'],
         rows:[
@@ -444,7 +448,7 @@ const SOURCES = [
       },
       {
         q:'What is the ER utilization rate for CRC patients with untreated depression?',
-        cite:'JAMA 2023; Health Affairs 2024',
+        cite:'Illustrative synthetic example — not a verified literature citation',
         sql:`SELECT treatment_status,\n  COUNT(DISTINCT member_id) AS members,\n  SUM(er_visits) AS total_er_visits,\n  ROUND(SUM(er_visits)*1.0/COUNT(DISTINCT member_id),2) AS er_per_member,\n  ROUND(AVG(er_cost_usd),0) AS avg_er_cost\nFROM utilization\nWHERE primary_dx='CRC' AND has_depression=TRUE\nGROUP BY treatment_status\nORDER BY er_per_member DESC`,
         cols:['treatment_status','members','er_per_member','avg_er_cost'],
         rows:[
@@ -456,7 +460,7 @@ const SOURCES = [
       },
       {
         q:'Is there a mental health parity gap in covered services for oncology patients?',
-        cite:'JAMA 2023 — Mental Health Parity Act enforcement gaps',
+        cite:'Illustrative synthetic example — not a verified literature citation',
         sql:`SELECT service_type, coverage_category,\n  COUNT(*) AS claims,\n  ROUND(AVG(coverage_rate)*100,1) AS avg_coverage_pct,\n  ROUND(AVG(patient_oop_usd),0) AS avg_patient_oop\nFROM claims\nWHERE member_has_crc=TRUE\nGROUP BY service_type, coverage_category\nORDER BY avg_coverage_pct DESC`,
         cols:['service_type','coverage_category','claims','avg_coverage_pct','avg_patient_oop'],
         rows:[
@@ -473,8 +477,8 @@ const SOURCES = [
 
   // ── Registry ──────────────────────────────────────────────────────────────
   {
-    id:'registry', label:'Registry', name:'National Cancer Registry (NCR)',
-    location:'Federal / 50 states', patients:48750, dataStd:'SEER / NAACCR',
+    id:'registry', label:'Registry', name:'Synthetic Population Registry',
+    location:'Illustrative coverage', patients:48750, dataStd:'SEER / NAACCR',
     color:'#e05a7a', iconColor:'#7a1a38',
     icon:`<svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#e05a7a;fill:none;stroke-width:1.8;stroke-linecap:round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
     focus:'Population-level CRC epidemiology, staging, survival, psychiatric burden trends',
@@ -483,7 +487,7 @@ const SOURCES = [
     questions:[
       {
         q:'Is early-onset CRC (under 50) associated with higher psychiatric comorbidity?',
-        cite:'NEJM 2023 — Young-onset CRC; Lancet 2024',
+        cite:'Illustrative synthetic example — not a verified literature citation',
         sql:`SELECT age_group, onset_type,\n  COUNT(*) AS patients,\n  ROUND(AVG(has_mdd)*100,1) AS mdd_pct,\n  ROUND(AVG(has_anxiety)*100,1) AS anxiety_pct,\n  ROUND(AVG(survival_5yr)*100,1) AS survival_5yr_pct\nFROM registry\nGROUP BY age_group, onset_type\nORDER BY age_group`,
         cols:['age_group','onset_type','patients','mdd_pct','anxiety_pct','survival_5yr_pct'],
         rows:[
@@ -497,7 +501,7 @@ const SOURCES = [
       },
       {
         q:'What is the 5-year survival gap between CRC patients with and without psychiatric comorbidity by stage?',
-        cite:'JAMA Oncol 2023; Acta Oncologica 2024',
+        cite:'Illustrative synthetic example — not a verified literature citation',
         sql:`SELECT stage, stage_label,\n  ROUND(AVG(CASE WHEN has_psych THEN survival_5yr END)*100,1) AS survival_with_psych,\n  ROUND(AVG(CASE WHEN NOT has_psych THEN survival_5yr END)*100,1) AS survival_no_psych,\n  ROUND((AVG(CASE WHEN NOT has_psych THEN survival_5yr END)\n        -AVG(CASE WHEN has_psych THEN survival_5yr END))*100,1) AS survival_gap_pp\nFROM registry\nGROUP BY stage, stage_label\nORDER BY stage`,
         cols:['stage','stage_label','survival_with_psych','survival_no_psych','survival_gap_pp'],
         rows:[
@@ -510,7 +514,7 @@ const SOURCES = [
       },
       {
         q:'How has CRC incidence in young adults changed over the past decade?',
-        cite:'NEJM 2023; Gut 2023 — Global CRC trends in young adults',
+        cite:'Illustrative synthetic example — not a verified literature citation',
         sql:`SELECT diagnosis_year,\n  COUNT(CASE WHEN age_at_dx<50 THEN 1 END) AS young_cases,\n  COUNT(CASE WHEN age_at_dx>=50 THEN 1 END) AS older_cases,\n  ROUND(COUNT(CASE WHEN age_at_dx<50 THEN 1 END)*100.0/COUNT(*),1) AS young_pct,\n  ROUND(COUNT(CASE WHEN age_at_dx<50 THEN 1 END)*100000.0/population_under50,1) AS young_rate_per_100k\nFROM registry r\nJOIN population p USING(diagnosis_year)\nWHERE diagnosis_year BETWEEN 2014 AND 2023\nGROUP BY diagnosis_year\nORDER BY diagnosis_year`,
         cols:['diagnosis_year','young_cases','young_pct','young_rate_per_100k'],
         rows:[
@@ -525,7 +529,7 @@ const SOURCES = [
       },
       {
         q:'Which CRC stage has the highest burden of psychiatric comorbidity at diagnosis?',
-        cite:'Lancet Psychiatry 2023; JAMA Oncol 2023',
+        cite:'Illustrative synthetic example — not a verified literature citation',
         sql:`SELECT stage, stage_label,\n  COUNT(*) AS patients,\n  ROUND(AVG(has_mdd)*100,1) AS mdd_pct,\n  ROUND(AVG(has_anxiety)*100,1) AS anxiety_pct,\n  ROUND(AVG(has_mdd OR has_anxiety)*100,1) AS any_psych_pct,\n  ROUND(AVG(survival_5yr)*100,1) AS survival_5yr_pct\nFROM registry\nGROUP BY stage, stage_label\nORDER BY any_psych_pct DESC`,
         cols:['stage','stage_label','mdd_pct','anxiety_pct','any_psych_pct','survival_5yr_pct'],
         rows:[
@@ -538,7 +542,7 @@ const SOURCES = [
       },
       {
         q:'Do geographic disparities in CRC screening rates predict later-stage diagnosis?',
-        cite:'JAMA 2023 — Screening equity; Lancet 2024',
+        cite:'Illustrative synthetic example — not a verified literature citation',
         sql:`SELECT region, urbanicity,\n  ROUND(AVG(screening_rate)*100,1) AS screening_rate_pct,\n  ROUND(AVG(stage_at_dx),2) AS mean_stage,\n  ROUND(COUNT(CASE WHEN stage>=3 THEN 1 END)*100.0/COUNT(*),1) AS late_stage_pct,\n  ROUND(AVG(survival_5yr)*100,1) AS survival_5yr_pct\nFROM registry r\nJOIN screening_data s USING(region,urbanicity)\nGROUP BY region, urbanicity\nORDER BY screening_rate_pct DESC`,
         cols:['region','urbanicity','screening_rate_pct','late_stage_pct','survival_5yr_pct'],
         rows:[
@@ -587,7 +591,7 @@ function buildWelcomePanel() {
   const featured = SOURCES.flatMap(s => s.questions.slice(0,2).map((q,qi) => ({...q, src:s, qIdx:qi})));
   const intro = document.createElement('div');
   intro.className = 'welcome-intro';
-  intro.innerHTML = `<strong>Select a data source above</strong>, then click any question — or type your own. Questions are grounded in recent research from <strong>NEJM, JAMA, Lancet, Lancet Psychiatry</strong>, and <strong>Acta Oncologica</strong>.`;
+  intro.innerHTML = `<strong>Select a data source above</strong>, then click any question — or type your own. Questions are illustrative examples only; citations and findings are not independently verified in this demonstration.`;
   grid.parentElement.insertBefore(intro, grid);
   grid.innerHTML = '';
   featured.forEach((item) => {
@@ -736,7 +740,7 @@ function renderResult(entry) {
     <div class="result">
       <div class="result-hdr">
         <div style="width:8px;height:8px;border-radius:50%;background:${activeSrc.color};flex-shrink:0"></div>
-        <div class="result-hdr-label" style="color:${activeSrc.color}">Clinical Interpretation · ${activeSrc.label}</div>
+        <div class="result-hdr-label" style="color:${activeSrc.color}">Illustrative summary · synthetic ${activeSrc.label} data</div>
         <div class="result-rows">${entry.rows.length} rows</div>
       </div>
       <div class="interp">${entry.interp}</div>
@@ -807,7 +811,7 @@ function renderHistory() {
       <div class="hist-label">Recent queries</div>
       ${h.map((item,i) => `<div class="hist-item" onclick="replayHistory(${history.length-1-i})">
         <div class="dot" style="background:${item.srcColor}"></div>
-        <span class="hist-q">${item.q}</span>
+        <span class="hist-q">${esc(String(item.q))}</span>
         <span class="hist-n">${item.entry.rows.length} rows</span>
       </div>`).join('')}
     </div>` : '';
@@ -821,8 +825,8 @@ const SOURCE_TABLES = {
 
   ehr: {
     t1: {
-      title: "Table 1. Baseline Characteristics of CRC Inpatients by Depression Status — St. Mercy General Hospital EHR",
-      badge: "Source: St. Mercy General Hospital · OMOP CDM v5.4 · n=347 · Mann–Whitney U (continuous); Fisher's exact (categorical)",
+      title: "Table 1. Baseline Characteristics of CRC Inpatients by Depression Status — Synthetic Hospital Dataset EHR",
+      badge: "Source: Synthetic Hospital Dataset · OMOP CDM v5.4 · n=347 · Mann–Whitney U (continuous); Fisher's exact (categorical)",
       headers: ["Characteristic", "Total (N=347)", "Depression (n=134)", "No Depression (n=213)", "P-value"],
       rows: [
         { label:"Age at CRC diagnosis, mean ± SD, years", cls:"", total:"61.4 ± 9.2", dep:"58.7 ± 8.4", nodep:"63.1 ± 9.6", p:"0.001" },
@@ -841,7 +845,7 @@ const SOURCE_TABLES = {
       footnote: "CRC = colorectal cancer; SD = standard deviation. P-values: Mann–Whitney U (continuous); Fisher's exact (categorical)."
     },
     t2: {
-      title: "Table 2. Depression and Clinical Outcomes Among CRC Inpatients — St. Mercy General Hospital",
+      title: "Table 2. Depression and Clinical Outcomes Among CRC Inpatients — Synthetic Hospital Dataset",
       badge: "Crude HR = incidence rate ratio. Adjusted for age and sex. Source: OMOP CDM v5.4 · n=347",
       panels: [
         {
@@ -876,7 +880,7 @@ const SOURCE_TABLES = {
       footnote: "OR = odds ratio; HR = hazard ratio; CI = confidence interval; LOS = length of stay. †Adjusted via logistic regression. P-values: Fisher's exact (crude); Wald test (adjusted)."
     },
     f1: {
-      title: "Figure 1. Patient Flow Diagram — St. Mercy General Hospital EHR",
+      title: "Figure 1. Patient Flow Diagram — Synthetic Hospital Dataset EHR",
       footnote: "CRC = colorectal cancer (OMOP SNOMED 4283893); MDD = major depressive disorder (SNOMED 35615573); LOS = length of stay; HR = odds ratio; CI = confidence interval.",
       boxes: [
         { y:18,  label:"Hospital EHR encounters screened", sub:"St. Mercy General · OMOP CDM v5.4", n:"N = 847", color:"#4a9eff" },
@@ -953,7 +957,7 @@ const SOURCE_TABLES = {
       title: "Figure 1. Patient Flow Diagram — MedRx Pharmacy Network Claims",
       footnote: "PDC = proportion of days covered; SSRI = selective serotonin reuptake inhibitor; SNRI = serotonin–norepinephrine reuptake inhibitor; CRC = colorectal cancer; OR = odds ratio; CI = confidence interval.",
       boxes: [
-        { y:18,  label:"Pharmacy claims screened", sub:"MedRx Network · NCPDP D.0 · 42 states", n:"N = 3,841", color:"#1db87a" },
+        { y:18,  label:"Pharmacy claims screened", sub:"Synthetic Pharmacy Dataset · NCPDP D.0 · 42 states", n:"N = 3,841", color:"#1db87a" },
         { y:118, label:"Met inclusion criteria", sub:"Antidepressant claim + oncology diagnosis", n:"n = 1,240", color:"#1db87a" },
         { y:218, label:"Analytic cohort", sub:"SSRI/SNRI · CRC patients · ≥6 mo follow-up", n:"n = 1,240", color:"#1db87a", highlight:true },
         { y:318, label:"Adherent (PDC ≥ 0.8)", sub:"Mean PDC 0.91", n:"n = 519", color:"#1db87a", split:"left" },
@@ -967,8 +971,8 @@ const SOURCE_TABLES = {
 
   insurance: {
     t1: {
-      title: "Table 1. Baseline Characteristics by Psychiatric Comorbidity — BlueCross Shield National Claims",
-      badge: "Source: BlueCross Shield National · X12 837/835 · n=8,420 · Mann–Whitney U / Fisher's exact",
+      title: "Table 1. Baseline Characteristics by Psychiatric Comorbidity — Synthetic Insurance Dataset Claims",
+      badge: "Source: Synthetic Insurance Dataset · X12 837/835 · n=8,420 · Mann–Whitney U / Fisher's exact",
       headers: ["Characteristic", "Total (N=8,420)", "MDD + Anxiety (n=848)", "MDD only (n=2,526)", "No Psych Dx (n=5,046)", "P-value"],
       rows: [
         { label:"Age, mean ± SD, years", cls:"", total:"59.1 ± 10.8", dep:"56.4 ± 9.7", nodep:"57.8 ± 10.2", nodep2:"60.3 ± 11.1", p:"<0.001" },
@@ -986,7 +990,7 @@ const SOURCE_TABLES = {
       wide: true
     },
     t2: {
-      title: "Table 2. Psychiatric Comorbidity and Healthcare Cost Outcomes — BlueCross Shield National",
+      title: "Table 2. Psychiatric Comorbidity and Healthcare Cost Outcomes — Synthetic Insurance Dataset",
       badge: "Source: X12 837/835 claims · n=8,420 · Reference group: CRC with no psychiatric diagnosis",
       panels: [
         {
@@ -1022,7 +1026,7 @@ const SOURCE_TABLES = {
       footnote: "OR = odds ratio; CI = confidence interval; MDD = major depressive disorder. Cost ratios from generalized linear model with log link and gamma distribution. Reference: no psychiatric diagnosis."
     },
     f1: {
-      title: "Figure 1. Claims Flow Diagram — BlueCross Shield National Insurance Claims",
+      title: "Figure 1. Claims Flow Diagram — Synthetic Insurance Dataset Insurance Claims",
       footnote: "MDD = major depressive disorder; CRC = colorectal cancer (ICD-10 C18–C20); ER = emergency room; OR = odds ratio; CI = confidence interval.",
       boxes: [
         { y:18,  label:"Insurance members screened", sub:"BlueCross Shield · X12 837/835 · 31 states", n:"N = 41,280", color:"#f5a623" },
@@ -1039,8 +1043,8 @@ const SOURCE_TABLES = {
 
   registry: {
     t1: {
-      title: "Table 1. Baseline Characteristics by Cancer Stage at Diagnosis — National Cancer Registry (NCR)",
-      badge: "Source: National Cancer Registry · SEER/NAACCR · n=48,750 · Mann–Whitney U / Fisher's exact / Chi-square",
+      title: "Table 1. Baseline Characteristics by Cancer Stage at Diagnosis — Synthetic Population Registry",
+      badge: "Source: Synthetic Population Registry · SEER/NAACCR · n=48,750 · Mann–Whitney U / Fisher's exact / Chi-square",
       headers: ["Characteristic", "Stage I (n=9,840)", "Stage II (n=12,310)", "Stage III (n=14,820)", "Stage IV (n=11,780)", "P-value"],
       rows: [
         { label:"Age at diagnosis, mean ± SD", cls:"", total:"58.2 ± 12.1", dep:"54.1 ± 11.4", nodep:"57.8 ± 11.9", nodep2:"60.4 ± 12.3", p:"<0.001" },
@@ -1060,7 +1064,7 @@ const SOURCE_TABLES = {
       wide: true
     },
     t2: {
-      title: "Table 2. Psychiatric Comorbidity and 5-Year Survival by Cancer Stage — National Cancer Registry",
+      title: "Table 2. Psychiatric Comorbidity and 5-Year Survival by Cancer Stage — Synthetic Population Registry",
       badge: "Source: SEER/NAACCR · n=48,750 · HR from Cox proportional hazards model · Reference: no psychiatric diagnosis",
       panels: [
         {
@@ -1096,10 +1100,10 @@ const SOURCE_TABLES = {
       footnote: "HR = hazard ratio; CI = confidence interval; pp = percentage points; psych dx = psychiatric diagnosis. †Cox proportional hazards model adjusted for stage, age at diagnosis, sex, and urbanicity. Reference: no psychiatric diagnosis."
     },
     f1: {
-      title: "Figure 1. Population Flow Diagram — National Cancer Registry (NCR)",
+      title: "Figure 1. Population Flow Diagram — Synthetic Population Registry",
       footnote: "CRC = colorectal cancer (ICD-10 C18–C20; NAACCR site codes 18.0–20.9); MDD = major depressive disorder; AJCC = American Joint Committee on Cancer; HR = hazard ratio; CI = confidence interval.",
       boxes: [
-        { y:18,  label:"Registry records screened", sub:"National Cancer Registry · SEER/NAACCR · 50 states", n:"N = 112,480", color:"#e05a7a" },
+        { y:18,  label:"Registry records screened", sub:"Synthetic Population Registry · SEER/NAACCR · 50 states", n:"N = 112,480", color:"#e05a7a" },
         { y:118, label:"Met CRC inclusion criteria", sub:"ICD-10 C18–C20 · First primary · 2014–2023", n:"n = 48,750", color:"#e05a7a" },
         { y:218, label:"Analytic cohort", sub:"Median follow-up 5.2 years · 4 AJCC stages", n:"n = 48,750", color:"#e05a7a", highlight:true },
         { y:318, label:"Any Psychiatric Diagnosis", sub:"MDD and/or anxiety disorder", n:"n = 28,982", color:"#e05a7a", split:"left" },
